@@ -1,0 +1,79 @@
+.carousel-item {
+    height: 730px;
+    max-width: 800px;
+    align-items: center;
+}
+
+.carousel-item img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-height: 300px;
+    height: 730px;
+    max-width: 800px;
+}
+
+/* .carousel img {
+    width:240px;
+    height:740px;
+  } */
+
+.carouselwrap {
+    display: block;
+    margin: 0 auto;
+    max-width: 50%;
+}
+
+.aboutUsTitle {
+    display: flex;
+    justify-content: center;
+}
+
+.aboutText {
+    margin-left: 24.5%;
+    margin-right: 24.5%;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+.teamTitle {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 3%;
+}
+
+.icons {
+    display: flex;
+    justify-content: center;
+}
+
+.icons img {
+    display: flex;
+    width: 8%;
+    margin-top: 5%;
+}
+
+.icons .lock {
+    margin-right: 8%;
+    margin-left: 8%;
+}
+
+.fast, .safe, .zen{
+    display: inline-block;
+}
+
+.fast {
+    margin-left: 32%;
+}
+
+.safe {
+    margin-left: 9%;
+}
+
+.zen {
+    margin-left: 10%;
+}
+
+.captions {
+    margin-bottom: 5%;
+}
