@@ -11,14 +11,14 @@
 </head>
 
 <body>
-    <h1 class="aboutUsTitle">Qui sommes-nous?</h1>
+    <h1 class="aboutUsTitle">Qui sommes-nous ?</h1>
     <p class="d-flex justify-content-md-center aboutText">La société OnRunTime, fondée en 2000, est spécialisée en analyse réseau. Nos clients font confiance à notre expertise en matière d'architecture et de sécurité réseau depuis plus de 20 ans et font appel à nous pour les aider à protéger leur entreprise contre toutes les menaces auxquelles ils peuvent être exposés.</p>
+    <h1 class="motto">Nos trois mots d'ordre :</h1>
     <div class="icons">
         <img src="asset/img/clockicone.jpg" alt="">
         <img src="asset/img/lock.jpg" alt="" class="lock">
         <img src="asset/img/yogaicone.jpg" alt="">
     </div>
-    <h1>Les trois </h1>
     <div class="captions">
         <h4 class="fast">Rapidité</h4>
         <h4 class="safe">Sécurité</h4>
@@ -34,7 +34,7 @@
             </ol>
             <div class="team">
                 <div class="carousel-inner">
-                    <h1 class="teamTitle">Notre équipe est à votre écoute</h1>
+                    <h1 class="teamTitle">Notre équipe est à votre écoute :</h1>
                     <div class="carousel-item active">
                         <img src="asset/img/sahel.jpg" class="d-block w-100" alt="...">
                         <div class="carousel-caption d-none d-md-block">
