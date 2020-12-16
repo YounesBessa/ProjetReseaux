@@ -1,11 +1,11 @@
 $(window).load(function () {
   $('#switch').click(function (e) {
     e.preventDefault();
-    $('#connect').trigger('click');
+    $('#inscript').trigger('click');
   });
   $('#switch2').click(function (e) {
     e.preventDefault();
-    $('#inscript').trigger('click');
+    $('#connect').trigger('click');
   });
   $('#formulaireco').on('submit', function (e) {
     e.preventDefault();
