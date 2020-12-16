@@ -59,3 +59,8 @@ table {
   margin: 0 auto;
 }
 /* perso */
+
+.error{
+	text-align: center;
+	color: red;
+}

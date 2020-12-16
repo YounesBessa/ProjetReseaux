@@ -1,12 +1,11 @@
 <?php
 session_start();
 // inscription.php
-include('inc/pdo.php');
-include('inc/function.php');
+include('../inc/pdo.php');
+include('../inc/function.php');
 // TABLE users
-// id,pseudo (60),email(120),password(255),created_at(datetime), token(255), role (admin, abonne)  varchar (10)
 $errors = array();
-if(!empty($_POST['submitinscription'])) {
+$success= false;
   // Faille xss
   $pseudo    = cleanXss($_POST['pseudo']);
   $email     = cleanXss($_POST['email']);
@@ -74,36 +73,41 @@ if(!empty($_POST['submitinscription'])) {
     $query->bindValue(':password',$hashPassword,PDO::PARAM_STR);
     $query->execute();
 
+  
+    $sql = "SELECT * FROM nf_users WHERE pseudo = :login OR email = :login";
+    $query = $pdo->prepare($sql);
+    $query->bindValue(':login',$email,PDO::PARAM_STR);
+    $query->execute();
+    $user = $query->fetch();
+    // debug($user);
+    // die();
+    if(!empty($user)) { // $user existe pas => $error = 'erreur credentials'
+      // password_verify()
+      // die();
+      if (password_verify($password1, $user['password'])) {
+        // die();
+        // ok connexion possible
+          // nourrir $_SESSION avec des données
+        $success= true;
+        $_SESSION['user'] = array(
+          'id'     => $user['id'],
+          'pseudo' => $user['pseudo'],
+          'role'   => $user['role'],
+          'ip'     => $_SERVER['REMOTE_ADDR'] // ::1
+        );
+ 
+      } else {
+        $errors['password'] = 'Error credentials';
+      }
+    } else {
+      $errors['login'] = 'une erreur est survenue dans l\'email ou le mot de passe' ;
+    }
+  
 
   }
-}
 
-include('inc/header.php'); ?>
-<div class="container-fluid d-flex justify-content-center">
-    <h1 class="my-5 h1" id="title">inscription</h1>
-</div>
-
-<form method="POST" action="inscription.php" class="d-flex flex-column align-items-center" id="forminscription" novalidate>
-    <!-- PSEUDO -->
-    <div class="form-group">
-      <input type="text" name="pseudo" id="pseudo" class="form-control" value="<?php if(!empty($_POST['pseudo'])) { echo $_POST['pseudo']; } ?>" placeholder="Pseudo" />
-      <span class="error"><?php if(!empty($errors['pseudo'])) { echo $errors['pseudo']; } ?></span>
-      </div>
-    <!-- EMAIL -->
-    <div class="form-group">
-      <input type="email" name="email" id="email" class="form-control" value="<?php if(!empty($_POST['email'])) { echo $_POST['email']; } ?>" placeholder="Email" />
-      <span class="error"><?php if(!empty($errors['email'])) { echo $errors['email']; } ?></span>
-      </div>
-    <!-- PASSWORD1 -->
-    <div class="form-group">
-      <input type="password" name="password1" id="password1" class="form-control" value="" placeholder="Mot De Passe"/>
-      <span class="error"><?php if(!empty($errors['password'])) { echo $errors['password']; } ?></span>
-    </div>
-    <!-- PASSWORD2 -->
-    <div class="form-group">
-      <input type="password" name="password2" id="password2" class="form-control" value="" placeholder="Confirmer Le Mot De Passe"/>
-      <span class="error"><?php if(!empty($errors['password2'])) { echo $errors['password2']; } ?></span>
-      </div>
-    <input type="submit"class="btn btn-primary" name="submitinscription" value="Je m'inscris" />
-</form>
-<?php include('inc/footer.php');
+  $data = array(
+    'errors' => $errors,
+    'success' => $success
+  );
+  showJson($data);

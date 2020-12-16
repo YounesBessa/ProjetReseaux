@@ -25,21 +25,23 @@ $success= false;
         // die();
         // ok connexion possible
           // nourrir $_SESSION avec des données
+        $success= true;
         $_SESSION['user'] = array(
           'id'     => $user['id'],
           'pseudo' => $user['pseudo'],
           'role'   => $user['role'],
           'ip'     => $_SERVER['REMOTE_ADDR'] // ::1
         );
-        $success= true;
+ 
       } else {
-        $errors['login'] = 'Error credentials';
+        $errors['password'] = 'Error credentials';
       }
     } else {
-      $errors['login'] = 'Error credentials';
+      $errors['login'] = 'une erreur est survenue dans l\'email ou le mot de passe' ;
     }
   } else {
     $errors['login'] = 'Veuillez renseigner les champs';
+    $errors['password'] = 'Veuillez renseigner les champs';
   }
 
   $data = array(

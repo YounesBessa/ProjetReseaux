@@ -39,14 +39,14 @@ include('inc/header.php');
          <!--Body-->
          <form action="ajax/connexion.php" id="formulaireco"  class="d-flex flex-column align-items-center my-3" method="POST">
                 <!-- LOGIN -->
-                <div class="form-group">
+                <div class="form-group col-xs-11">
                 <input type="text" id="login" name="login" class="form-control" value="" placeholder="Pseudo ou Email">
-                <span class="error" id="error_login"></span>
+                <span class="error my-3" id="error_login"></span>
                 </div>
                 <!-- PASSWORD -->
-                <div class="form-group">
+                <div class="form-group col-xs-11">
                 <input type="password" name="password" id="password" class="form-control" value="" placeholder="Mot De Passe"/>
-                <span class="error" id="error_password"></span>
+                <span class="error my-3" id="error_password"></span>
                 </div>
                 <input type="submit" id="subconnect" class="btn btn-primary" name="submitconnexion" value="Connexion" />
             </form>
@@ -64,24 +64,24 @@ include('inc/header.php');
         <div class="tab-pane" id="inscription">
         <form method="POST" action="ajax/inscription.php" class="d-flex flex-column align-items-center my-3" id="forminscription" novalidate>
                 <!-- PSEUDO -->
-                <div class="form-group">
-                <input type="text" name="pseudo" id="pseudo" class="form-control" value="<?php if(!empty($_POST['pseudo'])) { echo $_POST['pseudo']; } ?>" placeholder="Pseudo" />
-                <span class="error"><?php if(!empty($errors['pseudo'])) { echo $errors['pseudo']; } ?></span>
+                <div class="form-group col-xs-11">
+                <input type="text" name="pseudo" id="pseudo" class="form-control" value="" placeholder="Pseudo" />
+                <span class="error error_pseudo"></span>
                 </div>
                 <!-- EMAIL -->
-                <div class="form-group">
-                <input type="email" name="email" id="email" class="form-control" value="<?php if(!empty($_POST['email'])) { echo $_POST['email']; } ?>" placeholder="Email" />
-                <span class="error"><?php if(!empty($errors['email'])) { echo $errors['email']; } ?></span>
+                <div class="form-group col-xs-11">
+                <input type="email" name="email" id="email" class="form-control" value="" placeholder="Email" />
+                <span class="error error_email"></span>
                 </div>
                 <!-- PASSWORD1 -->
-                <div class="form-group">
+                <div class="form-group col-xs-11">
                 <input type="password" name="password1" id="password1" class="form-control" value="" placeholder="Mot De Passe"/>
-                <span class="error"><?php if(!empty($errors['password'])) { echo $errors['password']; } ?></span>
+                <span class="error error_password"></span>
                 </div>
                 <!-- PASSWORD2 -->
-                <div class="form-group">
+                <div class="form-group col-xs-11">
                 <input type="password" name="password2" id="password2" class="form-control" value="" placeholder="Confirmer Le Mot De Passe"/>
-                <span class="error"><?php if(!empty($errors['password2'])) { echo $errors['password2']; } ?></span>
+                <span class="error error_password2"></span>
                 </div>
                 <input type="submit" id="subinscription" class="btn btn-primary" name="submitinscription" value="Je m'inscris" />
             </form>
