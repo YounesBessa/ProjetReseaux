@@ -61,6 +61,8 @@ table {
 /* perso */
 
 .error{
+	display: block;
 	text-align: center;
 	color: red;
+	margin: 20px 0;
 }

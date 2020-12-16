@@ -29,8 +29,8 @@ include('inc/header.php');
  
   
 <ul class="nav nav-tabs" id="tabContent">
-        <li class="active"><a href="#connexion" data-toggle="tab">connexion</a></li>
-        <li><a href="#inscription" data-toggle="tab">inscription</a></li>
+        <li class="active"><a href="#connexion" id="connect" data-toggle="tab">connexion</a></li>
+        <li><a href="#inscription" id="inscript" data-toggle="tab">inscription</a></li>
 </ul>
   
       <div class="tab-content">
@@ -52,9 +52,9 @@ include('inc/header.php');
             </form>
             <!--Footer-->
             <div class="modal-footer">
-              <div class="options text-center text-md-right mt-1">
-                <p>pas encore membre ? <a href="#inscription" data-toggle="tab" class="blue-text">s'inscrire</a></p>
-                <p>un oublie ? <a href="#" class="blue-text">mot de passe ?</a></p>
+              <div class="options text-center text-md-left mt-1">
+                <p>pas encore membre ? <a href="#inscription" id="switch" data-toggle="tab" class="blue-text">s'inscrire</a></p>
+                <p>un oublie ? <a href="#" class="blue-text"> changez de mot de passe ?</a></p>
               </div>
               <button type="button" class="btn btn-outline-info waves-effect ml-auto" data-dismiss="modal">Fermer</button>
             </div>
@@ -89,7 +89,7 @@ include('inc/header.php');
             <!--Footer-->
             <div class="modal-footer">
               <div class="options text-right">
-                <p class="pt-1">déjà inscrit ? <a href="#connexion" data-toggle="tab" class="blue-text">connecte toi !</a></p>
+                <p class="pt-1">déjà inscrit ? <a href="#connexion" id="switch2" data-toggle="tab" class="blue-text">connecte toi !</a></p>
               </div>
               <button type="button" class="btn btn-outline-info waves-effect ml-auto" data-dismiss="modal">Fermer</button>
             </div>

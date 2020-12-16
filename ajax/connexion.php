@@ -34,7 +34,7 @@ $success= false;
         );
  
       } else {
-        $errors['password'] = 'Error credentials';
+        $errors['password'] = 'mot de passe incorrect';
       }
     } else {
       $errors['login'] = 'une erreur est survenue dans l\'email ou le mot de passe' ;

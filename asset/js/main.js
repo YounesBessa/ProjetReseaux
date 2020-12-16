@@ -1,5 +1,13 @@
 $(window).load(function () {
-  $('#formulaireco').on('submit', function(e) {
+  $('#switch').click(function (e) {
+    e.preventDefault();
+    $('#connect').trigger('click');
+  });
+  $('#switch2').click(function (e) {
+    e.preventDefault();
+    $('#inscript').trigger('click');
+  });
+  $('#formulaireco').on('submit', function (e) {
     e.preventDefault();
     let form = $('#formulaireco')
 
@@ -9,32 +17,32 @@ $(window).load(function () {
 
       data: form.serialize(),
       // dataType: 'json',
-      beforeSend: function() {
+      beforeSend: function () {
         // out btn submit
         console.log('requete')
-        $('#subsonnect').css('display','none')
+        $('#subsonnect').css('display', 'none')
 
       },
-      success: function(response) {
+      success: function (response) {
         console.log(response)
         console.log('reussi')
         $('#subconnect').fadeIn(1000)
-        if(response.success == true) {
+        if (response.success == true) {
           // form out
           $('#myModal').modal('hide');
           location.reload();
         } else {
-          if(response.errors.login != null) {
+          if (response.errors.login != null) {
             $('#error_login').html(response.errors.login)
           }
-          if(response.errors.password != null) {
+          if (response.errors.password != null) {
             $('#error_password').html(response.errors.password)
           }
         }
       }
     });
   });
-  $('#forminscription').on('submit', function(e) {
+  $('#forminscription').on('submit', function (e) {
     e.preventDefault();
     let form = $('#forminscription')
 
@@ -44,35 +52,35 @@ $(window).load(function () {
 
       data: form.serialize(),
       // dataType: 'json',
-      beforeSend: function() {
+      beforeSend: function () {
         // out btn submit
         console.log('requete')
-        $('#subinscription').css('display','none')
+        $('#subinscription').css('display', 'none')
 
       },
-      success: function(response) {
+      success: function (response) {
         console.log(response)
         console.log('reussi')
         $('#subinscription').fadeIn(1000)
-        if(response.success == true) {
+        if (response.success == true) {
           // form out
           $('#myModal').modal('hide');
           location.reload();
         } else {
-          if(response.errors.pseudo != null) {
+          if (response.errors.pseudo != null) {
             $('.error_pseudo').html(response.errors.pseudo)
           }
-          if(response.errors.email != null) {
+          if (response.errors.email != null) {
             $('.error_email').html(response.errors.email)
           }
-          if(response.errors.password != null) {
+          if (response.errors.password != null) {
             $('.error_password').html(response.errors.password)
           }
-          if(response.errors.password2 != null) {
+          if (response.errors.password2 != null) {
             $('.error_password2').html(response.errors.password2)
           }
         }
       }
     });
   });
-  })
+})
