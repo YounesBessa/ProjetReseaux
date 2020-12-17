@@ -1,82 +1,142 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="asset/css/style.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous">
-    <title>Qui sommes-nous?</title>
-</head>
+require('inc/pdo.php');
+require('inc/function.php');
 
-<body>
-    <h1 class="aboutUsTitle">Qui sommes-nous ?</h1>
-    <p class="d-flex justify-content-md-center aboutText">La société OnRunTime, fondée en 2000, est spécialisée en analyse réseau. Nos clients font confiance à notre expertise en matière d'architecture et de sécurité réseau depuis plus de 20 ans et font appel à nous pour les aider à protéger leur entreprise contre toutes les menaces auxquelles ils peuvent être exposés.</p>
-    <h1 class="motto">Nos trois mots d'ordre :</h1>
-    <div class="icons">
-        <img src="asset/img/clockicone.jpg" alt="">
-        <img src="asset/img/lock.jpg" alt="" class="lock">
-        <img src="asset/img/yogaicone.jpg" alt="">
-    </div>
-    <div class="captions">
-        <h4 class="fast">Rapidité</h4>
-        <h4 class="safe">Sécurité</h4>
-        <h4 class="zen">Sérénité</h4>
-    </div>
-    <div class="carouselwrap">
-        <div id="myCarousel" class="carousel slide" data-bs-ride="carousel">
-            <ol class="carousel-indicators">
-                <li data-bs-target="#myCarousel" data-bs-slide-to="0" class="active"></li>
-                <li data-bs-target="#myCarousel" data-bs-slide-to="1"></li>
-                <li data-bs-target="#myCarousel" data-bs-slide-to="2"></li>
-                <li data-bs-target="#myCarousel" data-bs-slide-to="3"></li>
-            </ol>
-            <div class="team">
-                <div class="carousel-inner">
-                    <h1 class="teamTitle">Notre équipe est à votre écoute :</h1>
-                    <div class="carousel-item active">
-                        <img src="asset/img/sahel.jpg" class="d-block w-100" alt="...">
-                        <div class="carousel-caption d-none d-md-block">
-                            <h5>Sahel</h5>
-                            <p>"Tout vient à point à qui sait attendre"</p>
+
+
+include('inc/header.php'); ?>
+
+        <div class="clear"></div>
+        <div class="content">
+            <div class="partie1">
+                <h1 class="aboutus">A propos de nous...</h1>
+                <h1 class="aboutenterprise">Notre entreprise</h1>
+                <p class="nindotitle">Nos trois mots d'ordre :</p>
+                <div class="captions">
+                    <div class="nindo">
+                        <div class="icons">
+                            <img src="assets/img/clockicone.jpg" alt="">  
                         </div>
+                        <h4>Rapidité</h4>
                     </div>
-                    <div class="carousel-item">
-                        <img src="asset/img/1607952743049.jpg" class="d-block w-100" alt="...">
-                        <div class="carousel-caption d-none d-md-block">
-                            <h5>Kristen</h5>
-                            <p>"Pierre qui roule n'amasse pas mousse"</p>
+                    <div class="nindo">
+                        <div class="icons">
+                            <img src="assets/img/lockcone.jpg" alt="">
                         </div>
+                        <h4>Sécurité</h4>
                     </div>
-                    <div class="carousel-item">
-                        <img src="asset/img/younes.jpg" class="d-block w-100" alt="...">
-                        <div class="carousel-caption d-none d-md-block">
-                            <h5>Younès</h5>
-                            <p>"Salut à toi jeune entrepreneur"</p>
+                    <div class="nindo">
+                        <div class="icons">
+                            <img src="assets/img/yogaicone.jpg" alt="">
                         </div>
+                        <h4>Sérénité</h4>
                     </div>
-                    <div class="carousel-item">
-                        <img src="asset/img/maxime.jpg" class="d-block w-100" alt="...">
-                        <div class="carousel-caption d-none d-md-block">
-                            <h5>Maxime</h5>
-                            <p>"Je crois que la question elle est vite répondue"</p>
-                        </div>
+                    <div class="nindo">
+
                     </div>
                 </div>
-                <a class="carousel-control-prev" href="#myCarousel" role="button" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Previous</span>
-                </a>
-                <a class="carousel-control-next" href="#myCarousel" role="button" data-bs-slide="next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Next</span>
-                </a>
+                <p class="textabout">La société OnRunTime, fondée en 2000, est spécialisée en analyse réseau. Nos clients font confiance à notre expertise en matière d'architecture et de sécurité réseau depuis plus de 20 ans et font appel à nous pour les aider à protéger leur entreprise contre toutes les menaces auxquelles ils peuvent être exposés.</p>
+            </div>
+            <div class="clear"></div>
+            <div class="partie2">
+            <h1 class="teamTitle">Notre équipe est à votre écoute :</h1>
+    <div class="groupeslider">
+        <div class="loremwrap">
+            <p class="loremslider">"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."</p>
+        </div>
+        <div class="carouselwrap">
+            <div id="myCarousel" class="carousel slide" data-bs-ride="carousel">
+                <ol class="carousel-indicators">
+                    <li data-bs-target="#myCarousel" data-bs-slide-to="0" class="active"></li>
+                    <li data-bs-target="#myCarousel" data-bs-slide-to="1"></li>
+                    <li data-bs-target="#myCarousel" data-bs-slide-to="2"></li>
+                    <li data-bs-target="#myCarousel" data-bs-slide-to="3"></li>
+                </ol>
+                <div class="team">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="assets/img/sahel.jpg" class="d-block w-100" alt="...">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5>Sahel</h5>
+                                <p>"Tout vient à point à qui sait attendre"</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="assets/img/Kristen.jpg" class="d-block w-100" alt="...">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5>Kristen</h5>
+                                <p>"Pierre qui roule n'amasse pas mousse"</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="assets/img/younes.jpg" class="d-block w-100" alt="...">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5>Younès</h5>
+                                <p>"Salut à toi jeune entrepreneur"</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="assets/img/maxime.jpg" class="d-block w-100" alt="...">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5>Maxime</h5>
+                                <p>"Je crois que la question elle est vite répondue"</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a class="carousel-control-prev" href="#myCarousel" role="button" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </a>
+                    <a class="carousel-control-next" href="#myCarousel" role="button" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </a>
+                </div>
             </div>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js" integrity="sha384-ygbV9kiqUc6oa4msXn9868pTtWMgiQaeYH7/t7LECLbyPA2x65Kgf80OJFdroafW" crossorigin="anonymous"></script>
-    <script src="asset/js/main.js" type="text/javascript"></script>
-</body>
-
-</html>
+            </div>
+            <div class="clear"></div>
+            <div class="partie3">
+                <h1>Nos locaux</h1>
+                <p>Vous nous retrouverai dans dans les endroits clé du globe.</p>
+                <div class="list">
+                    <div class="localisation">
+                        <div class="img_box">
+                            <img class="img_locaux" src="assets/img/melbourne.png" alt="melbourne">
+                        </div>
+                        <span class="city">Melbourne</span>
+                        <p>Australie</p>
+                        <button class="btn btn-outline-success me-2" type="button">visiter</button>
+                    </div>
+                    <div class="localisation">
+                        <div class="img_box">
+                            <img class="img_locaux" src="assets/img/los_angeles.png" alt="melbourne">
+                        </div>
+                        <span class="city">Los_Angeles</span>
+                        <p>Etat_Unis</p>
+                        <button class="btn btn-outline-success me-2" type="button">visiter</button>
+                    </div>
+                    <div class="localisation">
+                        <div class="img_box">
+                            <img class="img_locaux" src="assets/img/guadalajara.png" alt="melbourne">
+                        </div>
+                        <span class="city">Guadalajara</span>
+                        <p>Mexique</p>
+                        <button class="btn btn-outline-success me-2" type="button">visiter</button>
+                    </div>
+                    <div class="localisation">
+                        <div class="img_box">
+                            <img class="img_locaux" src="assets/img/remote.png" alt="melbourne">
+                        </div>
+                        <span class="city">Remote Work</span>
+                        <p>Partout depuis l'Australie</p>
+                        <button class="btn btn-outline-success me-2" type="button">visiter</button>
+                    </div>
+                </div>
+            </div>
+            <div class="clear"></div>
+        </div>
+        
+<?php include('inc/footer.php');
