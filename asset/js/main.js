@@ -7,6 +7,10 @@ $(window).load(function () {
     e.preventDefault();
     $('#connect').trigger('click');
   });
+  $('#switch3').click(function (e) {
+    e.preventDefault();
+    $('#motdp').trigger('click');
+  });
   $('#formulaireco').on('submit', function (e) {
     e.preventDefault();
     let form = $('#formulaireco')
@@ -20,7 +24,7 @@ $(window).load(function () {
       beforeSend: function () {
         // out btn submit
         console.log('requete')
-        $('#subsonnect').css('display', 'none')
+        $('#subconnect').css('display', 'none')
 
       },
       success: function (response) {
@@ -78,6 +82,38 @@ $(window).load(function () {
           }
           if (response.errors.password2 != null) {
             $('.error_password2').html(response.errors.password2)
+          }
+        }
+      }
+    });
+  });
+  $('#formmdp').on('submit', function (e) {
+    e.preventDefault();
+    let form = $('#formmdp')
+
+    $.ajax({
+      type: 'POST',
+      url: form.attr('action'),
+
+      data: form.serialize(),
+      // dataType: 'json',
+      beforeSend: function () {
+        // out btn submit
+        console.log('requete')
+        $('#submdp').css('display', 'none')
+
+      },
+      success: function (response) {
+        console.log(response)
+        console.log('reussi')
+        $('#submdp').fadeIn(1000)
+        if (response.success == true) {
+          // form out
+          $('#myModal').modal('hide');
+          location.reload();
+        } else {
+          if (response.errors.email != null) {
+            $('.error_emailverif').html(response.errors.email)
           }
         }
       }

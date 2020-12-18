@@ -33,7 +33,46 @@ function validText($errors, $value, $key, $min, $max, $empty = true)
   return $errors;
 }
 
+function checkEmail($errors, $data, $key)
+{
+  if (!filter_var($data, FILTER_VALIDATE_EMAIL)) $errors[$key] = 'Cette adresse mail est invalide';
+  return $errors;
+}
+function select($pdo, $table, $selectedColumn = '*', $whereColumn = null, $whereValue = null)
+{
+  $sql = 'SELECT ' . $selectedColumn . ' FROM ' . $table;
+  if ($whereColumn && $whereValue) $sql .= ' WHERE ' . $whereColumn . ' = :whereValue';
+  $query = $pdo->prepare($sql);
+  if ($whereColumn && $whereValue) $query->bindValue(':whereValue', $whereValue);
+  $query->execute();
+  $result = $query->fetch();
+  return $result;
+}
 
+function checkField($errors, $data, $key, $min, $max)
+{
+  if (!empty($data)) {
+    if (mb_strlen($data) < $min) {
+      $errors[$key] = 'Min ' . $min . ' caractères';
+    } elseif (mb_strlen($data) > $max) {
+      $errors[$key] = 'Max ' . $max . ' caractères';
+    }
+  } else {
+    $errors[$key] = 'Veuillez renseigner ce champ';
+  }
+  return $errors;
+}
+
+function update($pdo, $table, $values, $whereColumn, $whereValue)
+{
+  if (!is_array($values)) return;
+
+  $strValues = implode(', ', $values);
+  $sql = 'UPDATE ' . $table . ' SET ' . $strValues . ' WHERE ' . $whereColumn . ' = :whereValue';
+  $query = $pdo->prepare($sql);
+  $query->bindValue(':whereValue', $whereValue);
+  $query->execute();
+}
 
 function pagination($page, $num, $count)
 { ?>
