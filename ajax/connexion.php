@@ -11,7 +11,7 @@ $success= false;
   $password = cleanXss($_POST['password']);
   if(!empty($login) && !empty($password)) {
     // request  users si il ya un user qui a soit email ou pseudo
-    $sql = "SELECT * FROM nf_users WHERE pseudo = :login OR email = :login";
+    $sql = "SELECT * FROM ort_users WHERE pseudo = :login OR email = :login";
     $query = $pdo->prepare($sql);
     $query->bindValue(':login',$login,PDO::PARAM_STR);
     $query->execute();

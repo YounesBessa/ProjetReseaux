@@ -18,7 +18,7 @@ $success= false;
     } elseif(mb_strlen($pseudo) > 50) {
       $errors['pseudo'] = 'Max 50 caratères';
     } else {
-      $sql = "SELECT id FROM nf_users WHERE pseudo = :pseudo";
+      $sql = "SELECT id FROM ort_users WHERE pseudo = :pseudo";
       $query = $pdo->prepare($sql);
       $query->bindValue(':pseudo',$pseudo,PDO::PARAM_STR);
       $query->execute();
@@ -35,7 +35,7 @@ $success= false;
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
       $errors['email'] =  'Veuillez renseigner un email valide';
     } else {
-      $sql = "SELECT id FROM nf_users WHERE email = :email";
+      $sql = "SELECT id FROM ort_users WHERE email = :email";
       $query = $pdo->prepare($sql);
       $query->bindValue(':email',$email,PDO::PARAM_STR);
       $query->execute();
@@ -64,7 +64,7 @@ $success= false;
     $hashPassword = password_hash($password1,PASSWORD_DEFAULT);
     $role = 'abonne';
     $token = generateRandomString(120);
-    $sql = "INSERT INTO nf_users (pseudo,email,password,token,created_at,role)
+    $sql = "INSERT INTO ort_users (pseudo,email,password,token,created_at,role)
                           VALUES (:pseudo, :email,:password,'$token',NOW(),'$role')";
     $query = $pdo->prepare($sql);
     //$query->bindValue(':title',$title,PDO::PARAM_STR);
@@ -74,7 +74,7 @@ $success= false;
     $query->execute();
 
   
-    $sql = "SELECT * FROM nf_users WHERE pseudo = :login OR email = :login";
+    $sql = "SELECT * FROM ort_users WHERE pseudo = :login OR email = :login";
     $query = $pdo->prepare($sql);
     $query->bindValue(':login',$email,PDO::PARAM_STR);
     $query->execute();

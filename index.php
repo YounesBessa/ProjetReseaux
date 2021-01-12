@@ -137,6 +137,7 @@ include('inc/header.php');
 
 
     </div>
+    <!-- Modal -->
   </div>
 
   <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
@@ -145,3 +146,4 @@ include('inc/header.php');
   <script src="asset/js/main.js" charset="utf-8"></script>
 
   <?php include('inc/footer.php');
+

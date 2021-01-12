@@ -9,7 +9,7 @@ if (!empty($_GET['email']) && !empty($_GET['token']) && filter_var($_GET['email'
     $mail = CleanXss($_GET['email']);
     $token = CleanXss($_GET['token']);
 
-    $user = select($pdo, 'nf_users', '*', 'email', $mail);
+    $user = select($pdo, 'ort_users', '*', 'email', $mail);
     if (!empty($user) && $user['token'] == $token) {
         if (!empty($_POST['subrecovery'])) {
             $password = CleanXss($_POST['password']);
@@ -25,11 +25,11 @@ if (!empty($_GET['email']) && !empty($_GET['token']) && filter_var($_GET['email'
                 $passwordHashed = password_hash($password, PASSWORD_DEFAULT);
                 $token = generateRandomString(200);
 
-                update($pdo, 'nf_users', [
+                update($pdo, 'ort_users', [
                     'password = "' . $passwordHashed . '"',
                     'token = "' . $token . '"'
                 ], 'id', $user['id']);
-                $user = select($pdo, 'nf_users', '*', 'id', $user['id']);
+                $user = select($pdo, 'ort_users', '*', 'id', $user['id']);
                 header('Location: ../index.php');
                 die();
             }
