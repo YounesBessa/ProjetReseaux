@@ -29,7 +29,6 @@ time, mark, audio, video {
     font: inherit;
     vertical-align: baseline;
 }
-/* HTML5 display-role reset for older browsers */
 article, aside, details, figcaption, figure,
 footer, header, hgroup, menu, nav, section {
     display: block;
@@ -52,7 +51,6 @@ table {
     border-collapse: collapse;
     border-spacing: 0;
 }
-/* Reset Perso */
 *,*:after,*:before {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
@@ -67,10 +65,51 @@ table {
     *zoom:1;
 }
 body {
-    background-color: #26C4EC;
+  background-color: #475E8B;
 }
-footer img {
-    height: 250px;
-    width: 1000px;
+.Homepage {
+  font-family: 'Amatic SC',cursive ;
+}
+.logo {
+  padding-top: 50px;
+}
+.titre {
+  display: flex;
+  flex-direction: row;
+}
+h1 {
+  margin-top: 60px;
+  font-size: 7em;
+}
+.btn {
+  height: 100px;
+  width: 200px;
+}
+.soustitre {
+  font-size: 4em;
+  margin-top: 50px;
+  display: flex;
+  justify-content: center ;
+}
+.bienvenue {
+  font-size: 5em;
+  margin-top: 75px;
+  display: flex;
+  justify-content: center ;
+}
 
+.bouton {
+  margin-left: 44%;
+  margin-right: 50%;
+}
+.btn {
+  font-size: 1.5em;
+  border-radius: 10px;
+  background-color: black;
+  color: #fff;
+}
+.bouton :hover {
+  border-radius: 10px;
+  color: black;
+  background-color: #fff;
 }
