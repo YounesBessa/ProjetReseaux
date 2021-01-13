@@ -16,19 +16,19 @@ include('inc/header.php'); ?>
                 <div class="captions">
                     <div class="nindo">
                         <div class="icons">
-                            <img src="assets/img/clockicone.jpg" alt="">  
+                            <img src="asset/img/clockicone.jpg" alt="">  
                         </div>
                         <h4>Rapidité</h4>
                     </div>
                     <div class="nindo">
                         <div class="icons">
-                            <img src="assets/img/lockcone.jpg" alt="">
+                            <img src="asset/img/lockcone.jpg" alt="">
                         </div>
                         <h4>Sécurité</h4>
                     </div>
                     <div class="nindo">
                         <div class="icons">
-                            <img src="assets/img/yogaicone.jpg" alt="">
+                            <img src="asset/img/yogaicone.jpg" alt="">
                         </div>
                         <h4>Sérénité</h4>
                     </div>
@@ -56,28 +56,28 @@ include('inc/header.php'); ?>
                 <div class="team">
                     <div class="carousel-inner">
                         <div class="carousel-item active">
-                            <img src="assets/img/sahel.jpg" class="d-block w-100" alt="...">
+                            <img src="asset/img/sahel.jpg" class="d-block w-100" alt="...">
                             <div class="carousel-caption d-none d-md-block">
                                 <h5>Sahel</h5>
                                 <p>"Tout vient à point à qui sait attendre"</p>
                             </div>
                         </div>
                         <div class="carousel-item">
-                            <img src="assets/img/Kristen.jpg" class="d-block w-100" alt="...">
+                            <img src="asset/img/Kristen.jpg" class="d-block w-100" alt="...">
                             <div class="carousel-caption d-none d-md-block">
                                 <h5>Kristen</h5>
                                 <p>"Pierre qui roule n'amasse pas mousse"</p>
                             </div>
                         </div>
                         <div class="carousel-item">
-                            <img src="assets/img/younes.jpg" class="d-block w-100" alt="...">
+                            <img src="asset/img/younes.jpg" class="d-block w-100" alt="...">
                             <div class="carousel-caption d-none d-md-block">
                                 <h5>Younès</h5>
                                 <p>"Salut à toi jeune entrepreneur"</p>
                             </div>
                         </div>
                         <div class="carousel-item">
-                            <img src="assets/img/maxime.jpg" class="d-block w-100" alt="...">
+                            <img src="asset/img/maxime.jpg" class="d-block w-100" alt="...">
                             <div class="carousel-caption d-none d-md-block">
                                 <h5>Maxime</h5>
                                 <p>"Je crois que la question elle est vite répondue"</p>
@@ -104,7 +104,7 @@ include('inc/header.php'); ?>
                 <div class="list">
                     <div class="localisation">
                         <div class="img_box">
-                            <img class="img_locaux" src="assets/img/melbourne.png" alt="melbourne">
+                            <img class="img_locaux" src="asset/img/melbourne.png" alt="melbourne">
                         </div>
                         <span class="city">Melbourne</span>
                         <p>Australie</p>
@@ -112,7 +112,7 @@ include('inc/header.php'); ?>
                     </div>
                     <div class="localisation">
                         <div class="img_box">
-                            <img class="img_locaux" src="assets/img/los_angeles.png" alt="melbourne">
+                            <img class="img_locaux" src="asset/img/los_angeles.png" alt="melbourne">
                         </div>
                         <span class="city">Los_Angeles</span>
                         <p>Etat_Unis</p>
@@ -120,7 +120,7 @@ include('inc/header.php'); ?>
                     </div>
                     <div class="localisation">
                         <div class="img_box">
-                            <img class="img_locaux" src="assets/img/guadalajara.png" alt="melbourne">
+                            <img class="img_locaux" src="asset/img/guadalajara.png" alt="melbourne">
                         </div>
                         <span class="city">Guadalajara</span>
                         <p>Mexique</p>
@@ -128,7 +128,7 @@ include('inc/header.php'); ?>
                     </div>
                     <div class="localisation">
                         <div class="img_box">
-                            <img class="img_locaux" src="assets/img/remote.png" alt="melbourne">
+                            <img class="img_locaux" src="asset/img/remote.png" alt="melbourne">
                         </div>
                         <span class="city">Remote Work</span>
                         <p>Partout depuis l'Australie</p>
