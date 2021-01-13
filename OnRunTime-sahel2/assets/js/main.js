@@ -1,5 +1,5 @@
-$(document).ready(function(){
-  $('#logs').click(function(e){
+$(document).ready(function () {
+  $('#logs').click(function (e) {
     e.preventDefault()
     $.ajax({
       type: 'GET',
@@ -11,84 +11,166 @@ $(document).ready(function(){
         // out btn submit
         console.log('requete')
         $('#logs').css('display', 'none')
-  
+
       },
-      success: function(response){
+      success: function (response) {
         console.log(response)
         console.log('ok')
         $.ajax({
           type: 'POST',
           url: 'ajax/logs.php',
-          data: {'trames':response},
+          data: { 'trames': response },
           beforeSend: function () {
             // out btn submit
             console.log('requete2')
           },
-          success: function(response){
+          success: function (response) {
             console.log(response)
             console.log(response.trame)
 
-            var hexaToBase16 = {
-              "0" : 0,
-              "1" : 1,
-              "2" : 2,
-              "3" : 3,
-              "4" : 4,
-              "5" : 5,
-              "6" : 6,
-              "7" : 7,
-              "8" : 8,
-              "9" : 9,
-              "a" : 10,
-              "b" : 11,
-              "c" : 12,
-              "d" : 13,
-              "e" : 14,
-              "f" : 15,
-              "A" : 10,
-              "B" : 11,
-              "C" : 12,
-              "D" : 13,
-              "E" : 14,
-              "F" : 15
-            };
+           
           
-          
-          function hexToIpv4(ip){
-             var count = 0;
-             var strToConvert = "";
-             for (var i = 0; i < ip.length; i++){
-               strToConvert += ip[i];
-               count++;
-               if (count === 2){
-                 console.log(strToConvert);
-                 convertBlock(strToConvert);
-                 strToConvert = "";
-                 count = 0;
-               }
-             }
+            
+            // pour les charts
+            var nomprotocol = 20;
+
+            var ctx = document.getElementById('myChart1').getContext('2d');
+            var myDoughnutChart = new Chart(ctx, {
+              type: 'doughnut',
+
+              // The data for our dataset
+              data: {
+                labels: ['ICMP', 'UDP', 'TLSv1.2', 'TCP'],
+                datasets: [{
+                  label: 'Nombre de trames par type de requête',
+                  backgroundColor: [
+                    'rgb(255,99,71)',
+                    'rgb(0,128,0)',
+                    'rgb(255,140,0)',
+                    'rgb(0,0,255)',
+                  ],
+                  borderColor: 'rgb(255, 99, 132)',
+                  
+                  data: [nomprotocol, 15, 25, 35]
+                }]
+              },
+
+              // Configuration options go here
+              options: {}
+            });
+
+            var ctx = document.getElementById('myChart2').getContext('2d');
+            var myDoughnutChart = new Chart(ctx, {
+              type: 'bar',
+
+              // The data for our dataset
+              data: {
+                labels: ['Requête 1', 'Requête 2', 'Requête 3', 'Requête 4', 'Requête 5', 'Requête 6', 'Requête 7', 'Requête 8', 'Requête 9', 'Requête 10', 'Requête 11', 'Requête 12', 'Requête 13', 'Requête 14', 'Requête 15', 'Requête 16'],
+                datasets: [{
+                  label: 'Nombre de TTL perdu total',
+                  backgroundColor: 'rgb(254, 99, 132)',
+                  borderColor: 'rgb(255, 99, 132)',
+                  data: [127, 127, 127, 127, 127, 127, 127, 156, 127, 134, 138, 127, 127, 127, 127, 138]
+                }]
+              },
+
+              // Configuration options go here
+              options: {}
+            });
+
+
+            var ctx = document.getElementById('myChart3').getContext('2d');
+            var myPieChart = new Chart(ctx, {
+              // The type of chart we want to create
+              type: 'pie',
+
+              // The data for our dataset
+              data: {
+                labels: ['Disabled', 'Timeout', 'Good'],
+                datasets: [{
+                  label: 'Nombre de requêtes par status',
+                  backgroundColor: [
+                    'rgb(128,128,128)',
+                    'rgb(255,0,0)',
+                    'rgb(0,128,0)',
+                  ],
+                  borderColor: 'rgb(255, 99, 132)',
+                  data: [8, 2, 6]
+                }]
+              },
+
+              // Configuration options go here
+              options: {}
+            });
+            // unix timestamp
+
+            const hexToIpv4 = (ip) => {
+              ip.replace(/\r\n/g, '\n');
+              var lines = ip.split('\n');
+
+              var output = '';
+              for (var i = 0; i < lines.length; i++) {
+                var line = lines[i];
+                var line = line.replace(/0x/gi, '');
+
+                var match = /([0-f]+)/i.exec(line);
+                if (match) {
+                  var matchText = parseInt(match[1], 16);
+                  var converted = ((matchText >> 24) & 0xff) + '.' +
+                    ((matchText >> 16) & 0xff) + '.' +
+                    ((matchText >> 8) & 0xff) + '.' +
+                    (matchText & 0xff);
+                  output += converted;
+                }
+                else {
+                  output += line;
+                }
+                output += '\n';
+              }
+              return output;
             }
 
-            function convertBlock(block){
-              var dizaine = block[0];
-              var unite = block[1];
-              var dizaineb16 = hexaToBase16[dizaine] * 16;
-              var total = dizaineb16 + hexaToBase16[unite];
-          }
 
-          for (let index = 0; index < response.trame.length; index++) {
-            var ip_from=hexToIpv4(response.trame[index].ip_from)
-            var ip_dest=hexToIpv4(response.trame[index].ip_dest)
-            var date=response.trame[index].date
-            let log='<tr><td>'+response.trame[index].date+'</td><td>'+response.trame[index].protocol_name+'</td><td>'+response.trame[index].protocol_checksum_status+'</td><td>'+ip_from+'</td><td>'+ip_dest+'</td></tr>';
-            $('#log').append(log+'<br>');
-            
-          }  
-          
-        },
+            // console.log(total)
+
+            for (let index = 0; index < response.trame.length; index++) {
+              var ts = response.trame[index].date;
+
+              // convert unix timestamp to milliseconds
+              var ts_ms = ts * 1000;
+
+              // initialize new Date object
+              var date_ob = new Date(ts_ms);
+
+              // year as 4 digits (YYYY)
+              var year = date_ob.getFullYear();
+
+              // month as 2 digits (MM)
+              var month = ("0" + (date_ob.getMonth() + 1)).slice(-2);
+
+              // date as 2 digits (DD)
+              var date = ("0" + date_ob.getDate()).slice(-2);
+
+              // hours as 2 digits (hh)
+              var hours = ("0" + date_ob.getHours()).slice(-2);
+
+              // minutes as 2 digits (mm)
+              var minutes = ("0" + date_ob.getMinutes()).slice(-2);
+
+              // seconds as 2 digits (ss)
+              var seconds = ("0" + date_ob.getSeconds()).slice(-2);
+              var ip_from = hexToIpv4(response.trame[index].ip_from)
+              var ip_dest = hexToIpv4(response.trame[index].ip_dest)
+              var date = year + "-" + month + "-" + date + " " + hours + ":" + minutes + ":" + seconds;
+
+              let log = '<tr><td>' + date + '</td><td>' + response.trame[index].protocol_name + '</td><td>' + response.trame[index].protocol_checksum_status + '</td><td>' + ip_from + '</td><td>' + ip_dest + '</td></tr>';
+              $('#log').append(log + '<br>');
+
+            }
+          },
         })
       },
-      error: function(response){
+      error: function (response) {
         console.log(response)
         console.log('ko')
       },
@@ -227,96 +309,7 @@ $(document).ready(function () {
       }
     });
   });
-  
+
 })
 
 
-
-// pour les charts
-var ctx = document.getElementById('myChart1').getContext('2d');
-var myDoughnutChart = new Chart(ctx, {
-    type: 'doughnut',
-
-    // The data for our dataset
-    data: {
-        labels: ['ICMP', 'UDP', 'TLSv1.2', 'TCP'],
-        datasets: [{
-            label: 'Nombre de trames par type de requête',
-            backgroundColor: [
-                'rgb(255,99,71)',
-                'rgb(0,128,0)',
-                'rgb(255,140,0)',
-                'rgb(0,0,255)',
-            ],
-            borderColor: 'rgb(255, 99, 132)',
-            data: [5, 15, 25, 35]
-        }]
-    },
-
-    // Configuration options go here
-    options: {}
-});
-
-var ctx = document.getElementById('myChart2').getContext('2d');
-var myDoughnutChart = new Chart(ctx, {
-    type: 'bar',
-
-  // The data for our dataset
-  data: {
-      labels: ['Requête 1', 'Requête 2', 'Requête 3', 'Requête 4', 'Requête 5', 'Requête 6', 'Requête 7','Requête 8', 'Requête 9', 'Requête 10', 'Requête 11', 'Requête 12', 'Requête 13', 'Requête 14', 'Requête 15', 'Requête 16'],
-      datasets: [{
-          label: 'Nombre de TTL perdu total',
-          backgroundColor: 'rgb(254, 99, 132)',
-          borderColor: 'rgb(255, 99, 132)',
-          data: [127, 127, 127, 127, 127, 127, 127, 156, 127, 134, 138, 127, 127, 127, 127, 138]
-      }]
-  },
-
-  // Configuration options go here
-  options: {}
-});
-
-
-var ctx = document.getElementById('myChart3').getContext('2d');
-var myPieChart = new Chart(ctx, {
-    // The type of chart we want to create
-    type: 'pie',
-
-    // The data for our dataset
-    data: {
-        labels: ['Disabled', 'Timeout', 'Good'],
-        datasets: [{
-            label: 'Nombre de requêtes par status',
-            backgroundColor: [
-              'rgb(128,128,128)',
-              'rgb(255,0,0)',
-              'rgb(0,128,0)',
-            ],
-            borderColor: 'rgb(255, 99, 132)',
-            data: [8, 2, 6]
-        }]
-    },
-
-    // Configuration options go here
-    options: {}
-});
-
-var ctx = document.getElementById('myChart4').getContext('2d');
-var chart = new Chart(ctx, {
-    // The type of chart we want to create
-    type: 'line',
-
-    // The data for our dataset
-    data: {
-        labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
-        datasets: [{
-            label: 'My First dataset',
-            backgroundColor: 'rgb(255, 99, 132)',
-            borderColor: 'rgb(255, 99, 132)',
-            data: [0, 10, 5, 2, 20, 30, 45]
-        }]
-    },
-
-    // Configuration options go here
-    options: {}
-});

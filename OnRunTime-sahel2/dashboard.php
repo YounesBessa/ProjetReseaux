@@ -37,18 +37,14 @@ include('inc/header.php'); ?>
                 </div>
         </div>
         <div>
-                <div>
-                        <!-- graph3 -->
-                        <canvas id="myChart3"></canvas>
-                </div>
-                <div>
-                        <!-- graph4 -->
-                        <canvas id="myChart4"></canvas>
-                </div>
+                <!-- graph3 -->
+                <canvas id="myChart3"></canvas>
         </div>
+        
         <table>
-        <thead>log</thead>
-        <tbody id="log"></tbody>
+
+                <thead>log</thead>
+                <tbody id="log"></tbody>
 
         </table>
 </div>
