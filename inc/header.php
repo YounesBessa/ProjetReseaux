@@ -81,7 +81,7 @@ if(!empty($_POST['submitted'])) {
           <a class="login" id="subdisconnect" href="logout.php">Deconnexion</a>
           </li>
         <?php } else { ?>
-          <li class="salut"><a href="" id="btnNav" class="login" data-toggle="modal" data-target="#myModal">connexion/inscription</a></li>
+          <li class="salut"><a href="" id="btnNav" class="login" data-toggle="modal" data-target="#myModal">Connexion/Inscription</a></li>
         <?php } ?>
         </li>
         </ul>
@@ -109,12 +109,12 @@ if(!empty($_POST['submitted'])) {
                 <form action="ajax/connexion.php" id="formulaireco" class="d-flex flex-column align-items-center my-3" method="POST">
                   <!-- LOGIN -->
                   <div class="form-group col-xs-11">
-                    <input type="text" id="login" name="login" class="form-control" value="" placeholder="Pseudo ou Email">
+                    <input type="text" id="login" name="login" class="form-control" value="" placeholder="Pseudo ou E-mail">
                     <span class="error my-3" id="error_login"></span>
                   </div>
                   <!-- PASSWORD -->
                   <div class="form-group col-xs-11">
-                    <input type="password" name="password" id="password" class="form-control" value="" placeholder="Mot De Passe" />
+                    <input type="password" name="password" id="password" class="form-control" value="" placeholder="Mot de passe" />
                     <span class="error my-3" id="error_password"></span>
                   </div>
                   <input type="submit" id="subconnect" class="btn btn-primary" name="submitconnexion" value="Connexion" />
@@ -122,8 +122,7 @@ if(!empty($_POST['submitted'])) {
                 <!--Footer-->
                 <div class="modal-footer">
                   <div class="options text-center text-md-left mt-1">
-                    <p>pas encore membre ? <a href="#inscription" id="switch" data-toggle="tab" class="blue-text">s'inscrire</a></p>
-                    <p>un oublie ? <a href="#mdp" id="switch3" class="blue-text"> changez de mot de passe ?</a></p>
+                    <p class="mdpoubli"><a href="#mdp" id="switch3" class="blue-text"> Mot de passe oublié ?</a></p>
                   </div>
                   <button type="button" class="btn btn-outline-info waves-effect ml-auto" data-dismiss="modal">Fermer</button>
                 </div>
@@ -144,12 +143,12 @@ if(!empty($_POST['submitted'])) {
                   </div>
                   <!-- PASSWORD1 -->
                   <div class="form-group col-xs-11">
-                    <input type="password" name="password1" id="password1" class="form-control" value="" placeholder="Mot De Passe" />
+                    <input type="password" name="password1" id="password1" class="form-control" value="" placeholder="Mot de passe" />
                     <span class="error error_password"></span>
                   </div>
                   <!-- PASSWORD2 -->
                   <div class="form-group col-xs-11">
-                    <input type="password" name="password2" id="password2" class="form-control" value="" placeholder="Confirmer Le Mot De Passe" />
+                    <input type="password" name="password2" id="password2" class="form-control" value="" placeholder="Confirmer le mot de passe" />
                     <span class="error error_password2"></span>
                   </div>
                   <input type="submit" id="subinscription" class="btn btn-primary" name="submitinscription" value="Je m'inscris" />
@@ -158,7 +157,6 @@ if(!empty($_POST['submitted'])) {
                 <!--Footer-->
                 <div class="modal-footer">
                   <div class="options text-right">
-                    <p class="pt-1">déjà inscrit ? <a href="#connexion" id="switch2" data-toggle="tab" class="blue-text">connecte toi !</a></p>
                   </div>
                   <button type="button" class="btn btn-outline-info waves-effect ml-auto" data-dismiss="modal">Fermer</button>
                 </div>
@@ -179,7 +177,6 @@ if(!empty($_POST['submitted'])) {
                   <div class="options text-right">
                     <p class="pt-1"></p>
                   </div>
-                  <button type="button" class="btn btn-outline-info waves-effect ml-auto" data-dismiss="modal">Fermer</button>
                 </div>
 
               </div>

@@ -213,6 +213,7 @@ table {
 }
 body {
   background-color: #475E8B;
+  padding: 0!important;
 }
 .Homepage {
   font-family: 'Amatic SC',cursive ;
@@ -226,9 +227,12 @@ h1 {
   margin-top: 60px;
   font-size: 7em;
 }
-.btn {
-  height: 100px;
-  width: 200px;
+.error{
+    line-height: 2em;
+    color:red;
+}
+.mdpoubli{
+    color:#000;
 }
 .soustitre {
   font-size: 4em;
@@ -247,12 +251,7 @@ h1 {
   margin-left: 44%;
   margin-right: 50%;
 }
-.btn {
-  font-size: 1.5em;
-  border-radius: 10px;
-  background-color: black;
-  color: #fff;
-}
+
 .bouton :hover {
   border-radius: 10px;
   color: black;
@@ -294,6 +293,7 @@ h1 {
     margin-top: 30px;
     margin-bottom: 50px;
     font-size: 22px;
+    text-decoration: underline;
 }
 
 .captions{
@@ -315,7 +315,6 @@ h1 {
 .nindo h4{
     padding-top: 20px;
     text-align: center;
-    font-style: italic;
     font-size: 20px;
 
 }
@@ -470,6 +469,11 @@ p{
     width: 800px;
 }
 
+.myChart1, .myChart2, .myChart3{
+max-height: 400;
+max-width: 400;
+}
+
 /* footer */
 
 footer{
@@ -480,6 +484,10 @@ footer{
     margin-top: 100px;
     padding: 40px;
     color: #fff;
+}
+
+.divform{
+    width: 33%;
 }
 
 .flexform{
@@ -513,6 +521,10 @@ footer{
     margin-bottom: 10px;
 }
 
+.form_submit{
+    max-width: 400px;
+}
+
 .form_submit input{
     color: black;
     width: 200px;
@@ -525,11 +537,13 @@ footer{
 
 .flexform{
     display: flex;
+    max-width: 400px;
 }
 
 footer img{
     width: 200px;
     height: 200px;
+    float: right;
 }
 
 
@@ -559,7 +573,9 @@ footer img{
     border-right: 1px solid #f8f8f8;
     font-size: 12px;
 }
-
+.fl-table td:last-child {
+    border-right: none;
+}
 .fl-table thead th {
     color: #ffffff;
     background: #000000;
@@ -641,3 +657,6 @@ footer img{
     }
     /* color: #131F57!important; */
 }
+
+
+

@@ -204,18 +204,6 @@ var carousel = new bootstrap.Carousel(myCarousel, {
 })
 
 $(document).ready(function () {
-  $('#switch').click(function (e) {
-    e.preventDefault();
-    $('#inscript').trigger('click');
-  });
-  $('#switch2').click(function (e) {
-    e.preventDefault();
-    $('#connect').trigger('click');
-  });
-  $('#btnconnect').click(function (e) {
-    e.preventDefault();
-    $('#btnNav').trigger('click');
-  });
   $('#switch3').click(function (e) {
     e.preventDefault();
     $('#motdp').trigger('click');

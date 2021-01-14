@@ -36,7 +36,7 @@ include('inc/header.php'); ?>
 
                     </div>
                 </div>
-                <p class="textabout">La société OnRunTime, fondée en 2000, est spécialisée en analyse réseau. Nos clients font confiance à notre expertise en matière d'architecture et de sécurité réseau depuis plus de 20 ans et font appel à nous pour les aider à protéger leur entreprise contre toutes les menaces auxquelles ils peuvent être exposés.</p>
+                <p class="textabout">La société OnRunTime, fondée en 2000, est spécialisée en analyse réseau. Nos clients font confiance à notre expertise en matière d'architecture et de sécurité réseau depuis plusieurs années et font appel à nous pour les aider à protéger leur entreprise contre toutes les menaces auxquelles ils peuvent être exposés.</p>
             </div>
             <div class="clear"></div>
             <div class="partie2">

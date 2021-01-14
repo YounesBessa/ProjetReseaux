@@ -6,6 +6,7 @@ require('../inc/function.php');
 $trams=$_POST['trames'];
 
 
+
 for($i=0; $i<count($trams); $i++){
     $protocol_flags_code=null;
     $protocol_type=null;
@@ -62,7 +63,9 @@ for($i=0; $i<count($trams); $i++){
 
     $columns=['date','version','headerLength','service','identification','flags_code','ttl','protocol_name','protocol_flags_code','protocol_checksum_status','protocol_checksum_code','protocol_ports_from','protocol_ports_dest','protocol_type','protocol_code','protocol_version','protocol_contentType','headerChecksum','ip_from','ip_dest'];
     $values=[$date,$version,$headerLength,$service,$identification,$flags_code,$ttl,$protocol_name,$protocol_flags_code,$protocol_checksum_status,$protocol_checksum_code,$protocol_ports_from,$protocol_ports_dest,$protocol_type,$protocol_code,$protocol_version,$protocol_contentType,$headerChecksum,$ip_from,$ip_dest];
+    
     insert($pdo,'ort_trams', $columns, $values);
+    
 
 }
 
