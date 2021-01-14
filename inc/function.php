@@ -204,3 +204,19 @@ function showJson($data)
     die('error in json encoding');
   }
 }
+// VALIDATION
+function validText($errors,$value,$key,$min,$max,$empty = true)
+{
+  if(!empty($value)) {
+    if(strlen($value) < $min) {
+      $errors[$key] = 'Min de '.$min.' caractères.';
+    } elseif(strlen($value) > $max) {
+      $errors[$key] = 'Max de '.$max.' caractères.';
+    }
+  } else {
+    if($empty) {
+      $errors[$key] = ' Veuillez joindre un message.';
+    }
+  }
+  return $errors;
+}
