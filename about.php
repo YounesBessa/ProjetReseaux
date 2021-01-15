@@ -36,7 +36,7 @@ include('inc/header.php'); ?>
 
                     </div>
                 </div>
-                <p class="textabout">La société OnRunTime, fondée en 2000, est spécialisée en analyse réseau. Nos clients font confiance à notre expertise en matière d'architecture et de sécurité réseau depuis plus de 20 ans et font appel à nous pour les aider à protéger leur entreprise contre toutes les menaces auxquelles ils peuvent être exposés.</p>
+                <p class="textabout">La société OnRunTime, fondée en 2000, est spécialisée en analyse réseau. Nos clients font confiance à notre expertise en matière d'architecture et de sécurité réseau depuis plusieurs années et font appel à nous pour les aider à protéger leur entreprise contre toutes les menaces auxquelles ils peuvent être exposés.</p>
             </div>
             <div class="clear"></div>
             <div class="partie2">
@@ -58,29 +58,29 @@ include('inc/header.php'); ?>
                                     <div class="carousel-item active">
                                         <img src="assets/img/sahel.jpg" class="d-block w-100" alt="...">
                                         <div class="carousel-caption d-none d-md-block">
-                                            <h5>Sahel</h5>
-                                            <p>"Tout vient à point à qui sait attendre"</p>
+                                            <h5>Sahel JULIENNE</h5>
+                                            <!-- <p>"Tout vient à point à qui sait attendre"</p> -->
                                         </div>
                                     </div>
                                     <div class="carousel-item">
                                         <img src="assets/img/Kristen.jpg" class="d-block w-100" alt="...">
                                         <div class="carousel-caption d-none d-md-block">
-                                            <h5>Kristen</h5>
-                                            <p>"Pierre qui roule n'amasse pas mousse"</p>
+                                            <h5>Kristen JAMET</h5>
+                                            <!-- <p>"Pierre qui roule n'amasse pas mousse"</p> -->
                                         </div>
                                     </div>
                                     <div class="carousel-item">
                                         <img src="assets/img/younes.jpg" class="d-block w-100" alt="...">
                                         <div class="carousel-caption d-none d-md-block">
-                                            <h5>Younès</h5>
-                                            <p>"Salut à toi jeune entrepreneur"</p>
+                                            <h5>Younès BESSA</h5>
+                                            <!-- <p>"Salut à toi jeune entrepreneur"</p> -->
                                         </div>
                                     </div>
                                     <div class="carousel-item">
                                         <img src="assets/img/maxime.jpg" class="d-block w-100" alt="...">
                                         <div class="carousel-caption d-none d-md-block">
-                                            <h5>Maxime</h5>
-                                            <p>"Je crois que la question elle est vite répondue"</p>
+                                            <h5>Maxime KOCK BOUABID</h5>
+                                            <!-- <p>"Je crois que la question elle est vite répondue"</p> -->
                                         </div>
                                     </div>
                                 </div>

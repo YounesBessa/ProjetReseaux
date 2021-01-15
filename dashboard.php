@@ -21,40 +21,40 @@ if (!isLogged()) {
 
 include('inc/header.php'); ?>
 
-<div class=>
-        <div class="dashboard">
-                <a href="#" id="logs" class="btn btn-primary">Afficher les logs</a>
-        </div>
-        <div>
-                <div>
+<div class="dashboard">
+
+        <a href="#" id="logs" class="login">Afficher les logs</a>
+        
+        <div class="chartwrap">
+                <div class="chart1">
                         <!-- graph1 -->
                         <canvas id="myChart1"></canvas>
 
                 </div>
-                <div>
+                <div class="chart2">
                         <!-- graph2 -->
                         <canvas id="myChart2"></canvas>
                 </div>
         </div>
-        <div>
+        <div class="chart3">
                 <!-- graph3 -->
                 <canvas id="myChart3"></canvas>
         </div>
         <div class="table-wrapper">
-        <table class="fl-table">
+                <table class="fl-table">
 
-                <thead>
-                        <tr>
-                                <th>Date</th>
-                                <th>Protocol_Name</th>
-                                <th>Status</th>
-                                <th>IP_from</th>
-                                <th>IP_dest</th>
-                        </tr>
-                </thead>
-                <tbody id="log"></tbody>
+                        <thead>
+                                <tr>
+                                        <th>Date</th>
+                                        <th>Protocol_Name</th>
+                                        <th>Status</th>
+                                        <th>IP_from</th>
+                                        <th>IP_dest</th>
+                                </tr>
+                        </thead>
+                        <tbody id="log"></tbody>
 
-        </table>
+                </table>
         </div>
 </div>
 

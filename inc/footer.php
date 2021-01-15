@@ -32,10 +32,13 @@
 
         		</form>
         	</div>
-        	<div class="text">
+        	<div class="divform">
         		<p>Notre Agence de Sydney<br><br>26 Lavender St, Sydney Nord<br><br>Ouvert 7j/7 de 09h à 13h et de 14h à 20h<br><br>+61 49 78 21 33<br><br>contact@ort.com</p>
         	</div>
-        	<img src="assets/img/sydney.jpg" />
+			<div class="divform">
+				<img src="assets/img/sydney.jpg" />
+			</div>
+        	
 
 
         	<!-- script -->

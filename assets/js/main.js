@@ -27,15 +27,15 @@ $(document).ready(function () {
           success: function (response) {
             console.log(response)
 
-            
-           let counters = {TCP : 0, UDP : 0, TLS : 0, ICMP : 0}
+
+            let counters = { TCP: 0, UDP: 0, TLS: 0, ICMP: 0 }
             response.forEach(trame => {
-            if(trame.protocol_name == 'ICMP') counters.ICMP++;
-            else if(trame.protocol_name == 'UDP') counters.UDP++;
-            else if(trame.protocol_name == 'TLSv1.2') counters.TLS++;
-            else if(trame.protocol_name == 'TCP') counters.TCP++;
-           });
-          
+              if (trame.protocol_name == 'ICMP') counters.ICMP++;
+              else if (trame.protocol_name == 'UDP') counters.UDP++;
+              else if (trame.protocol_name == 'TLSv1.2') counters.TLS++;
+              else if (trame.protocol_name == 'TCP') counters.TCP++;
+            });
+
             console.log(counters)
             // pour les charts
 
@@ -49,13 +49,13 @@ $(document).ready(function () {
                 datasets: [{
                   label: 'Nombre de trames par type de requête',
                   backgroundColor: [
-                    'rgb(255,99,71)',
-                    'rgb(0,128,0)',
-                    'rgb(255,140,0)',
-                    'rgb(0,0,255)',
+                    'grey',
+                    'darkblue',
+                    'skyblue',
+                    'rgb(0,0,25)',
                   ],
-                  borderColor: 'rgb(255, 99, 132)',
-                  
+                  borderColor: '#fff',
+
                   data: [counters.ICMP, counters.UDP, counters.TLS, counters.TCP]
                 }]
               },
@@ -67,39 +67,59 @@ $(document).ready(function () {
             var arrDuration1 = 0;
             var arrDuration2 = 0;
             response.forEach(element => {
-              if(element.protocol_checksum_status === "disabled") {
-                arrDuration1 += element.ttl;
+              if (element.protocol_checksum_status == "disabled") {
+                arrDuration1 += parseInt(element.ttl);
               }
-              else if(element.protocol_checksum_status === "good"){
-                arrDuration2 += element.ttl;
+              else if (element.protocol_checksum_status == "good") {
+                arrDuration2 += parseInt(element.ttl);
               }
             });
 
-            var ctx = document.getElementById('myChart2').getContext('2d');
+            var ctx = document.getElementById('myChart3').getContext('2d');
             var myDoughnutChart = new Chart(ctx, {
               type: 'bar',
               // The data for our dataset
               data: {
-                labels: ['disabled','good'],
+                labels: ['disabled', 'good'],
                 datasets: [{
-                  label: 'Nombre de TTL perdu total',
-                  backgroundColor: 'rgb(254, 99, 132)',
-                  borderColor: 'rgb(255, 99, 132)',
+                  labels: 'Amount',
+                  backgroundColor: ['rgb(254, 99, 132)',
+                    'green'],
+                  borderColor: '#fff',
                   data: [arrDuration1, arrDuration2]
-                }]
+                },
+                ]
               },
 
               // Configuration options go here
-              options: {}
+              options: {
+                scales: {
+                  yAxes: [{
+                    ticks: {
+                      beginAtZero: true
+                    }
+                  }]
+                },
+                legend: {
+                  display: false
+                },
+                tooltips: {
+                  callbacks: {
+                    label: function (tooltipItem) {
+                      return tooltipItem.yLabel;
+                    }
+                  }
+                }
+              }
             });
 
-           let counters2 = {disabled : 0, good : 0}
+            let counters2 = { disabled: 0, good: 0 }
             response.forEach(trame => {
-            if(trame.protocol_checksum_status == 'disabled') counters2.disabled++;
-            else if(trame.protocol_checksum_status == 'good') counters2.good++;
-           });
+              if (trame.protocol_checksum_status == 'disabled') counters2.disabled++;
+              else if (trame.protocol_checksum_status == 'good') counters2.good++;
+            });
 
-            var ctx = document.getElementById('myChart3').getContext('2d');
+            var ctx = document.getElementById('myChart2').getContext('2d');
             var myPieChart = new Chart(ctx, {
               // The type of chart we want to create
               type: 'doughnut',
@@ -111,10 +131,9 @@ $(document).ready(function () {
                   label: 'Nombre de requêtes par status',
                   backgroundColor: [
                     'rgb(128,128,128)',
-                    'rgb(255,0,0)',
-                    'rgb(0,128,0)',
+                    '#3498db',
                   ],
-                  borderColor: 'rgb(255, 99, 132)',
+                  borderColor: '#fff',
                   data: [counters2.disabled, counters2.good]
                 }]
               },
@@ -204,18 +223,6 @@ var carousel = new bootstrap.Carousel(myCarousel, {
 })
 
 $(document).ready(function () {
-  $('#switch').click(function (e) {
-    e.preventDefault();
-    $('#inscript').trigger('click');
-  });
-  $('#switch2').click(function (e) {
-    e.preventDefault();
-    $('#connect').trigger('click');
-  });
-  $('#btnconnect').click(function (e) {
-    e.preventDefault();
-    $('#btnNav').trigger('click');
-  });
   $('#switch3').click(function (e) {
     e.preventDefault();
     $('#motdp').trigger('click');

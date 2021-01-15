@@ -27,7 +27,7 @@ include('inc/header.php'); ?>
       <img id="droite" src="assets/img/moustacheDroite.png" class="rounded mx-auto d-block" alt="Responsive image">
     </div>
         <p class="soustitre">Analyse Réseau</p>
-        <h2 class="bienvenue">Bienvenue sur le site d'OnRunTime</h2>
+        <h2 class="bienvenue">L'analyse de l'usage réseau en entreprise est devenue essentielle dans un contexte où les sollicitations se multiplient. Aujourd'hui, une infrastructure réseau doit supporter le recours à tout un champ applicatif tel que les outils collaboratifs, les applications voix, vidéo ou encore métier. Dans ce contexte, l'analyse de l'usage réseau en entreprise permet de collecter des données claires et immédiates. Les outils mettent en avant les applications ou utilisateurs les plus consommateurs de bande passante. Il devient alors possible d'optimiser les performances réseau et de trouver des solutions pour l'expérience utilisateur.</h2>
 </div>
 <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
