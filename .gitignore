@@ -1,0 +1,9 @@
+# Local configuration (credentials)
+inc/config.php
+
+# Composer dependencies (run `composer install`)
+/vendor/
+
+# OS files
+.DS_Store
+Thumbs.db

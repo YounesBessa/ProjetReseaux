@@ -16,6 +16,7 @@ require('inc/function.php');
 
 if (!isLogged()) {
         header('Location: index.php');
+        die();
 }
 
 

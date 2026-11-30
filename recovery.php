@@ -20,7 +20,7 @@ if (!empty($_GET['email']) && !empty($_GET['token']) && filter_var($_GET['email'
             $errors = checkField($errors, $passwordConfirm, 'password-confirm', 6, 200);
 
             if ($password != $passwordConfirm) {
-                $errors['password-confirm'] == 'Les mots de passes ne sont pas identiques';
+                $errors['password-confirm'] = 'Les mots de passes ne sont pas identiques';
             }
             if (count($errors) == 0) {
                 $passwordHashed = password_hash($password, PASSWORD_DEFAULT);
@@ -31,7 +31,7 @@ if (!empty($_GET['email']) && !empty($_GET['token']) && filter_var($_GET['email'
                     'token = "' . $token . '"'
                 ], 'id', $user['id']);
                 $user = select($pdo, 'ort_users', '*', 'id', $user['id']);
-                header('Location: ../index.php');
+                header('Location: index.php');
                 die();
             }
         }

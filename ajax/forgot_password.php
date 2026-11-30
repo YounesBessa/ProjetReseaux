@@ -27,23 +27,24 @@ else {
         try {
             //Server settings
             $mail->isSMTP();                                            // Send using SMTP
-            $mail->Host       = 'smtp.gmail.com';                    // Set the SMTP server to send through
+            // SMTP settings come from inc/config.php (see inc/config.example.php)
+            $mail->Host       = $config['smtp']['host'];                // Set the SMTP server to send through
             $mail->SMTPAuth   = true;                                   // Enable SMTP authentication
-            $mail->Username   = 'onruntimenfactory@gmail.com';                     // SMTP username
-            $mail->Password   = 'Nfactory2020';                               // SMTP password
-            $mail->SMTPSecure = "ssl";
-            $mail->Port       = 465;                                    // TCP port to connect to, use 465 for `PHPMailer::ENCRYPTION_SMTPS` above
+            $mail->Username   = $config['smtp']['username'];            // SMTP username
+            $mail->Password   = $config['smtp']['password'];            // SMTP password
+            $mail->SMTPSecure = $config['smtp']['secure'];
+            $mail->Port       = $config['smtp']['port'];                // TCP port to connect to, use 465 for `PHPMailer::ENCRYPTION_SMTPS` above
 
             //Recipients
-            $mail->setFrom('onruntimenfactory@gmail.com', 'OnRunTime');
+            $mail->setFrom($config['smtp']['from'], $config['smtp']['from_name']);
             $mail->addAddress($user['email'], $user['pseudo']);     // Add a recipient
 
 
             // Content
             $mail->isHTML(true);                                  // Set email format to HTML
             $mail->Subject = 'Récupération de mot de passe';
-            $mail->Body    = '<div style="text-align: center;"><h3 style="color:#000;" >Récupération de mot de passe</h3><a href="' . $recoveryLink . '?email=' . $user["email"] . '&token=' . $user["token"] . '" style="color: #000EFF;">Cliquez ici pour changez votre mot de passe</a></div>';
-            $mail->AltBody = 'Cliquez sur le lien pour récupérer votre mot de passe: ' . $recoveryLink . '?email=' . $user["email"] . '&token=' . $user["token"];
+            $mail->Body    = '<div style="text-align: center;"><h3 style="color:#000;" >Récupération de mot de passe</h3><a href="' . $recoveryLink . '?email=' . urlencode($user["email"]) . '&token=' . $user["token"] . '" style="color: #000EFF;">Cliquez ici pour changez votre mot de passe</a></div>';
+            $mail->AltBody = 'Cliquez sur le lien pour récupérer votre mot de passe: ' . $recoveryLink . '?email=' . urlencode($user["email"]) . '&token=' . $user["token"];
 
             $mail->send();
         } catch (Exception $e) {
