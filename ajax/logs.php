@@ -42,7 +42,7 @@ for($i=0; $i<count($trams); $i++){
         $protocol_ports_from=$id['protocol']['ports']['from'];
     }
     if(isset($id['protocol']['ports']['dest'])){
-        $protocole_ports_dest=$id['protocol']['ports']['dest'];
+        $protocol_ports_dest=$id['protocol']['ports']['dest'];
     }
     if(isset($id['protocol']['type'])){
         $protocol_type=$id['protocol']['type'];
