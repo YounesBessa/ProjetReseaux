@@ -7,3 +7,12 @@ inc/config.php
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local env, dependencies and OS files
+node_modules/
+*.log
+.env.local
+.env.*.local
+.env
+.env.production
+.env.development
