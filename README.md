@@ -1,102 +1,113 @@
 # OnRunTime – Network traffic analysis dashboard
 
-> *Projet Réseaux : site vitrine et tableau de bord d'analyse de trames réseau (PHP / MySQL / Chart.js).*
+A small website for a fictional network-analysis company, with user accounts and a dashboard that imports captured network frames (TCP, UDP, TLS, ICMP) and turns them into charts and searchable logs.
 
-School project (NFactory, December 2020 – January 2021). OnRunTime is a fictional
-network-analysis company: the site has a landing page, an "About us" page, user
-accounts, and a dashboard that pulls captured network frames from an API, stores them
-in MySQL and charts them.
+<!-- DEMO: https://... -->
 
-The brief (kept as a comment at the top of `dashboard.php`) was to display the frames as
-logs (IPs, TTL, time, ports, protocol…) and to chart the number of frames per protocol,
-lost TTL and failed requests.
+![Dashboard with the sample capture](docs/screenshots/main.png)
 
-## Context and team
-
-Group project. The "About" page credits four team members: Sahel Julienne, Kristen Jamet,
-Younès Bessa and Maxime Kock Bouabid.
-
-The work-in-progress history (December 2020 – January 2021) was first kept in a separate
-`OnRunTime` repository, one branch per team member. It is merged into this repository's
-history: the "final commit" (15 January 2021) has those branches as parents, so
-`git log --graph` shows who wrote which part (m02xime: login/sign-up modals and password
-reset; 222-LL: homepage; Younes Bessa: About page, styles, carousel, logs and charts).
+> School project (NFactory, December 2020 – January 2021), team of 4 — my role: About page, site styles, team carousel, frames import, logs and charts.
 
 ## Features
 
-- **Landing and About pages** (`index.php`, `about.php`): company presentation, team
-  carousel, server locations.
-- **Contact form** in the footer of every page, saved to the `ort_message` table
-  (handled in `inc/header.php`).
-- **Accounts** via a Bootstrap modal with AJAX forms:
-  - sign-up (`ajax/inscription.php`): unique username/e-mail, `password_hash`, auto-login;
-  - login by username **or** e-mail (`ajax/connexion.php`);
-  - forgotten password (`ajax/forgot_password.php`): sends a recovery link with a
-    per-user token through SMTP (PHPMailer); `recovery.php` lets the user set a new
-    password and rotates the token.
-- **Dashboard** (`dashboard.php`, logged-in users only), driven by `assets/js/main.js`:
-  - fetches the frames JSON from the course API, posts it to `ajax/logs.php`, which
-    inserts every frame into `ort_trams` and returns all stored frames;
-  - three Chart.js charts: frames per protocol (ICMP / UDP / TLSv1.2 / TCP), frames per
-    checksum status, and summed TTL per checksum status;
-  - a log table (date, protocol, status, source IP, destination IP), with UNIX timestamps
-    converted to dates and hex IPs converted to dotted IPv4.
+- **Dashboard** (logged-in users): "Afficher les logs" imports a network capture, stores each frame once, and shows key figures (frames, failed requests, TTL lost, distinct hosts) plus four charts: frames per protocol, frames per minute, checksum status and top destination ports.
+- **Logs table**: date, protocol, source/destination IP and port, TTL, decoded detail (TCP flags, ICMP type, TLS record, UDP service) and checksum status, filterable by protocol or IP/port; failed requests are flagged.
+- **Accounts** in a modal: sign-up, login by username or e-mail, "forgot password" with a single-use link that expires after 60 minutes.
+- **Landing and About pages** (company presentation, team carousel, server locations) and a **contact form** in the footer of every page.
+- Bundled **sample capture** (800 realistic frames from a simulated office LAN) replacing the course API, which no longer exists.
+
+| Logs | Login |
+| --- | --- |
+| ![Logs table](docs/screenshots/logs.png) | ![Login modal](docs/screenshots/login.png) |
 
 ## Tech stack
 
-- PHP 8.1+ (procedural, PDO + MySQL), tested on PHP 8.4
-- PHPMailer 7 (Composer)
-- jQuery 3.8, Bootstrap 3.4.1 + 4.6.2 + 5.3 (all loaded from CDNs, see limitations), Chart.js 2.9.4
-- HTML/CSS
+**PHP 8.4 (procedural, PDO) · MariaDB / MySQL · Bootstrap 5.3 · Chart.js 4 · vanilla JS · PHPMailer · Docker**
 
-## Project structure
+## Run it locally
+
+```bash
+docker compose -f compose.demo.yaml up -d --build
+```
+
+Open <http://localhost:8080> and log in with the demo account **demo@example.com** / **demo-password**
+(or create your own). On the dashboard, click **Afficher les logs** to import the sample capture.
+
+Reset the demo data (e.g. nightly cron): `docker compose -f compose.demo.yaml exec app php bin/reset-demo.php`.
+
+Without Docker (XAMPP/MAMP, PHP 8.1+ with `pdo_mysql`): `composer install`, create an empty `onruntime`
+database, copy `inc/config.example.php` to `inc/config.php` if the defaults (root, no password) don't
+fit, run `php bin/reset-demo.php`, then `php -S localhost:8000`.
+
+## How it works
+
+```
+browser ── GET FRAMES_SOURCE_URL ──▶ ajax/frames.php ──▶ data/frames.json   (sample capture)
+   │
+   └── POST frames (JSON + CSRF) ──▶ ajax/logs.php ──▶ ort_trams (unique frame_hash)
+                                          └──▶ stored frames ──▶ KPIs, Chart.js charts, logs table
+```
+
+The dashboard fetches the frames JSON (same format as the original course API), sends it to
+`ajax/logs.php`, which validates each frame and inserts it with `INSERT IGNORE` on a SHA-1 of its
+content, so clicking again only adds new frames. Stored frames come back to the browser, which decodes
+hex IPs, TCP flags and ICMP types and draws the charts. Forms are protected by a session CSRF token,
+logins and sign-ups are rate-limited per IP, and in demo mode (`APP_DEMO=1`) no e-mail is sent: the
+"forgot password" form answers "e-mail disabled in demo".
+
+<details><summary>Project structure</summary>
 
 ```
 index.php, about.php      public pages
 dashboard.php             frames dashboard (requires login)
 recovery.php              password reset page (link from the recovery e-mail)
-logout.php
-ajax/                     JSON endpoints: connexion, inscription, forgot_password, logs
+logout.php                POST + CSRF
+ajax/
+  connexion.php           login (rate-limited)
+  inscription.php         sign-up
+  forgot_password.php     sends the reset link (disabled in demo mode)
+  frames.php              serves the sample capture data/frames.json
+  logs.php                imports (de-duplicated) and returns stored frames, login required
 inc/
-  config.example.php      DB + SMTP settings template (copy to inc/config.php)
-  pdo.php                 PDO connection (reads the config)
-  function.php            helpers: validation, small SQL helpers (insert/select/update/delete)
-  header.php / footer.php layout, login/sign-up modal, contact form
+  init.php                error handling, secure session, DB, helpers (included everywhere)
+  config.example.php      settings read from environment variables
+  function.php            escaping, validation, CSRF, rate limiting, reset tokens
+  header.php, footer.php  layout, login modal, contact form (contact.php)
 assets/                   CSS, JS (main.js), images
-database.sql              MySQL schema (tables ort_users, ort_message, ort_trams)
+data/frames.json          sample capture (regenerate: php bin/generate-frames.php)
+sql/schema.sql, seed.sql  tables and demo data
+bin/reset-demo.php        wipe and reseed the database
+Dockerfile, compose.demo.yaml
 MCD.drawio                early data-model draft (does not match the final tables)
 ```
+</details>
 
-## Running locally
+<details><summary>Configuration</summary>
 
-Requirements: PHP 8.1 or later (tested on 8.4) with `pdo_mysql`, MySQL/MariaDB, Composer
-(XAMPP, MAMP or WAMP work fine).
+Environment variables (see `.env.example`), or the same keys in `inc/config.php`:
 
-```bash
-composer install                 # installs PHPMailer into vendor/
-mysql -u root -p < database.sql  # or import database.sql in phpMyAdmin
-cp inc/config.example.php inc/config.php   # then edit DB / SMTP settings
-php -S localhost:8000            # or put the folder in htdocs/
-```
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | `localhost`, `3306`, `onruntime`, `root`, *(empty)* | MySQL / MariaDB connection |
+| `APP_DEMO` | `0` (`1` in compose) | Demo mode: no e-mail sent |
+| `FRAMES_SOURCE_URL` | `ajax/frames.php` | Where the dashboard fetches the frames JSON |
+| `RESET_TOKEN_TTL` | `60` | Password-reset link lifetime (minutes) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_FROM` | *(empty)*, `465`, `ssl` | Recovery e-mails |
+| `APP_PORT` | `8080` | Host port (compose only) |
+</details>
 
-Open <http://localhost:8000>.
+## Notes
 
-If `inc/config.php` is missing, the defaults from `inc/config.example.php` are used
-(database `onruntime` on `localhost`, user `root`, empty password), which matches a
-stock XAMPP install. The SMTP block is only needed for the forgotten-password e-mail.
+- The teacher's frames API (`floriandoyen.fr/resources/frames.php`) is offline; the bundled capture is generated (`bin/generate-frames.php`) in the same JSON format. Any other source returning that format can be set with `FRAMES_SOURCE_URL` (it must allow CORS if it is on another domain).
+- "TTL lost" is an estimate: hops are computed from the usual initial TTLs (64, 128, 255).
 
-There is no admin UI; the `role` column accepts `abonne` (default) or `admin`.
+## Team & credits
 
-## Limitations / known issues
+Group project for the NFactory "Projet Réseaux" brief (kept at the top of `dashboard.php`). The About page credits
+the four members: Sahel Julienne, Kristen Jamet, Younès Bessa and Maxime Kock Bouabid.
 
-- **The frames API is gone.** The dashboard fetches
-  `https://floriandoyen.fr/resources/frames.php` (provided by the teacher); it no longer
-  responds, so the dashboard has no data unless you point `main.js` at another source
-  returning the same JSON format.
-- Each click on "Afficher les logs" inserts the whole frame list again (no de-duplication),
-  and `ajax/logs.php` does not check that the user is logged in.
-- Pages load three Bootstrap versions (3.4.1, 4.6.2 and 5.3) from CDNs because the layout
-  depends on how they override each other; Bootstrap 3 is end-of-life. `index.php`
-  also embeds a second `<html>` document inside the layout.
-- The password-reset token is generated with `rand()` and never expires.
-- Student project, not production code: minimal error handling, no CSRF protection.
+Work in progress was first kept in a separate `OnRunTime` repository, one branch per member; those branches are
+merged into this history by the "final commit" of 15 January 2021, so `git log --graph` shows who wrote what:
+m02xime (login/sign-up modal, password reset), 222-LL (homepage), Younes Bessa (About page, styles, carousel,
+logs and charts). The later clean-up (security fixes, sample data, Bootstrap 5 migration, dashboard redesign,
+Docker demo) is by Younes Bessa.
