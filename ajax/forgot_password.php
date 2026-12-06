@@ -47,10 +47,12 @@ else {
             $mail->AltBody = 'Cliquez sur le lien pour récupérer votre mot de passe: ' . $recoveryLink . '?email=' . urlencode($user["email"]) . '&token=' . $user["token"];
 
             $mail->send();
+            $success = true;
         } catch (Exception $e) {
-            echo "Message could not be sent. Mailer Error: {$mail->ErrorInfo}";
+            // Keep the response valid JSON; the details go to the server log.
+            error_log("Password recovery mail failed: {$mail->ErrorInfo}");
+            $errors['email'] = "L'email n'a pas pu être envoyé, réessayez plus tard";
         }
-        $success = true;
     }
 }
 
