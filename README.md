@@ -14,9 +14,13 @@ lost TTL and failed requests.
 ## Context and team
 
 Group project. The "About" page credits four team members: Sahel Julienne, Kristen Jamet,
-Younès Bessa and Maxime Kock Bouabid. This repository was published by me
-([YounesBessa](https://github.com/YounesBessa)) as a single final commit
-(15 January 2021), so the git history does not show who wrote which part.
+Younès Bessa and Maxime Kock Bouabid.
+
+The work-in-progress history (December 2020 – January 2021) was first kept in a separate
+`OnRunTime` repository, one branch per team member. It is merged into this repository's
+history: the "final commit" (15 January 2021) has those branches as parents, so
+`git log --graph` shows who wrote which part (m02xime: login/sign-up modals and password
+reset; 222-LL: homepage; Younes Bessa: About page, styles, carousel, logs and charts).
 
 ## Features
 
