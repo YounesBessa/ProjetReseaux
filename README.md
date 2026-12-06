@@ -44,9 +44,9 @@ reset; 222-LL: homepage; Younes Bessa: About page, styles, carousel, logs and ch
 
 ## Tech stack
 
-- PHP (procedural, PDO + MySQL)
-- PHPMailer 6.2 (Composer)
-- jQuery, Bootstrap (several versions loaded from CDNs), Chart.js 2.8
+- PHP 8.1+ (procedural, PDO + MySQL), tested on PHP 8.4
+- PHPMailer 7 (Composer)
+- jQuery 3.8, Bootstrap 3.4.1 + 4.6.2 + 5.3 (all loaded from CDNs, see limitations), Chart.js 2.9.4
 - HTML/CSS
 
 ## Project structure
@@ -69,7 +69,7 @@ MCD.drawio                early data-model draft (does not match the final table
 
 ## Running locally
 
-Requirements: PHP 7.x/8.x with `pdo_mysql`, MySQL/MariaDB, Composer
+Requirements: PHP 8.1 or later (tested on 8.4) with `pdo_mysql`, MySQL/MariaDB, Composer
 (XAMPP, MAMP or WAMP work fine).
 
 ```bash
@@ -95,7 +95,8 @@ There is no admin UI; the `role` column accepts `abonne` (default) or `admin`.
   returning the same JSON format.
 - Each click on "Afficher les logs" inserts the whole frame list again (no de-duplication),
   and `ajax/logs.php` does not check that the user is logged in.
-- Pages load several conflicting jQuery/Bootstrap versions from CDNs, and `index.php`
-  embeds a second `<html>` document inside the layout.
+- Pages load three Bootstrap versions (3.4.1, 4.6.2 and 5.3) from CDNs because the layout
+  depends on how they override each other; Bootstrap 3 is end-of-life. `index.php`
+  also embeds a second `<html>` document inside the layout.
 - The password-reset token is generated with `rand()` and never expires.
 - Student project, not production code: minimal error handling, no CSRF protection.

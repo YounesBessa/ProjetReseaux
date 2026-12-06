@@ -3,7 +3,7 @@
 require('../inc/pdo.php');
 require('../inc/function.php');
 
-$trams=$_POST['trames'];
+$trams = isset($_POST['trames']) && is_array($_POST['trames']) ? $_POST['trames'] : [];
 
 
 

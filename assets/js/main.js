@@ -218,9 +218,11 @@ $(document).ready(function () {
 })
 
 var myCarousel = document.querySelector('#myCarousel')
-var carousel = new bootstrap.Carousel(myCarousel, {
-  interval: 3500,
-})
+if (myCarousel) {
+  var carousel = new bootstrap.Carousel(myCarousel, {
+    interval: 3500,
+  })
+}
 
 $(document).ready(function () {
   $('#switch3').click(function (e) {

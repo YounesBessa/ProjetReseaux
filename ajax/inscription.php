@@ -7,10 +7,10 @@ include('../inc/function.php');
 $errors = array();
 $success= false;
   // Faille xss
-  $pseudo    = cleanXss($_POST['pseudo']);
-  $email     = cleanXss($_POST['email']);
-  $password1 = cleanXss($_POST['password1']);
-  $password2 = cleanXss($_POST['password2']);
+  $pseudo    = cleanXss($_POST['pseudo'] ?? '');
+  $email     = cleanXss($_POST['email'] ?? '');
+  $password1 = cleanXss($_POST['password1'] ?? '');
+  $password2 = cleanXss($_POST['password2'] ?? '');
   // validation pseudo (3, 50, unique)
   if(!empty($pseudo)) {
     if(mb_strlen($pseudo) < 3) {

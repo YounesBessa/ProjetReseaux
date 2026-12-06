@@ -13,8 +13,8 @@ if (!empty($_GET['email']) && !empty($_GET['token']) && filter_var($_GET['email'
     $user = select($pdo, 'ort_users', '*', 'email', $mail);
     if (!empty($user) && $user['token'] == $token) {
         if (!empty($_POST['subrecovery'])) {
-            $password = CleanXss($_POST['password']);
-            $passwordConfirm = CleanXss($_POST['password-confirm']);
+            $password = CleanXss($_POST['password'] ?? '');
+            $passwordConfirm = CleanXss($_POST['password-confirm'] ?? '');
 
             $errors = checkField($errors, $password, 'password', 6, 200);
             $errors = checkField($errors, $passwordConfirm, 'password-confirm', 6, 200);

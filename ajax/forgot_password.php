@@ -14,7 +14,7 @@ require('../vendor/autoload.php');
 
 $errors = array();
 $success = false;
-$mail  = CleanXss($_POST['emailverif']);
+$mail  = CleanXss($_POST['emailverif'] ?? '');
 $errors = checkEmail($errors, $mail, 'email');
 $user = select($pdo, 'ort_users', '*', 'email', $mail);
 if (empty($user)) $errors['email'] = 'Email introuvable';

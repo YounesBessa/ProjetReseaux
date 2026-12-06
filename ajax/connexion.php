@@ -7,8 +7,8 @@ $errors = array();
 $success= false;
 // if form soumis
   // Faille XSS
-  $login    = cleanXss($_POST['login']);
-  $password = cleanXss($_POST['password']);
+  $login    = cleanXss($_POST['login'] ?? '');
+  $password = cleanXss($_POST['password'] ?? '');
   if(!empty($login) && !empty($password)) {
     // request  users si il ya un user qui a soit email ou pseudo
     $sql = "SELECT * FROM ort_users WHERE pseudo = :login OR email = :login";
