@@ -1,48 +1,12 @@
 <?php
+/**
+ * Page layout (top). Expects inc/init.php to be loaded; optional $title.
+ */
+require __DIR__ . '/contact.php';
 
-$errors = array();
-if(!empty($_POST['submitted'])) {
-  // die('ok');
-
-  // Faille Xss
-  $nom     = trim(strip_tags($_POST['nom'] ?? ''));
-  $prenom  = trim(strip_tags($_POST['prenom'] ?? ''));
-  $email   = trim(strip_tags($_POST['email'] ?? ''));
-  $message = trim(strip_tags($_POST['message'] ?? ''));
-
-  // Validation
-
-    // Validation message
-    $errors = validText($errors,$nom,'nom',4,150);
-
-    // Validation message
-    $errors = validText($errors,$prenom,'prenom',4,120);
-
-    // Validation Email
-    if(!empty($email)){
-      if(!filter_var($email, FILTER_VALIDATE_EMAIL)){
-        $errors ['email'] = ' Veuillez renseigner un email valide.';
-      }
-    }else {
-      $errors ['email'] = ' Veuillez renseigner un email.';
-    }
-    // die('ok');
-
-    // Validation message
-    $errors = validText($errors,$message,'message',10,2000);
-
-  if(count($errors) == 0) {
-    $sql = "INSERT INTO ort_message (email, nom, prenom, message, created_at)
-            VALUES (:email, :nom, :prenom, :message, NOW())";
-    $query = $pdo->prepare($sql);
-    $query->bindValue(':nom',$nom,PDO::PARAM_STR);
-    $query->bindValue(':prenom',$prenom,PDO::PARAM_STR);
-    $query->bindValue(':email',$email,PDO::PARAM_STR);
-    $query->bindValue(':message',$message,PDO::PARAM_STR);
-    $query->execute();
-    $errors ['submitted'] = 'Mesage enregistré !';
-  }
-}
+$title = $title ?? 'OnRunTime - Analyse réseau';
+$currentPage = basename($_SERVER['SCRIPT_NAME']);
+$navClass = fn (string $page) => 'btnnav' . ($currentPage === $page ? ' active' : '');
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -50,157 +14,136 @@ if(!empty($_POST['submitted'])) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Bootstrap CSS -->
+  <meta name="csrf-token" content="<?= e(csrfToken()) ?>">
+  <title><?= e($title) ?></title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
-  <title>Qui sommes-nous ?</title>
 </head>
 
 <body>
   <header>
-    <nav class="navigation">
+    <nav class="navigation" aria-label="Navigation principale">
       <div class="flexnav">
         <ul class="redir">
-          <li class="">
-            <a class="btnnav" href="index.php">Accueil</a>
-          </li>
-          <li class="">
-            <a class="btnnav" href="about.php">A propos</a>
-          </li>
+          <li><a class="<?= $navClass('index.php') ?>" href="index.php">Accueil</a></li>
+          <li><a class="<?= $navClass('about.php') ?>" href="about.php">A propos</a></li>
         </ul>
-        <a href="index.php"><img class="logo reverse" src="assets/img/logo3.png" alt="logo"></a>
+        <a href="index.php" class="logo-link"><img class="logo reverse" src="assets/img/logo3.png" alt="OnRunTime"></a>
         <ul class="getin">
-          <li class="">
-            <?php if (isLogged()) { ?>
-          <li class="">
-            <a href="dashboard.php" class="btnnav active">Mon dashboard</a>
-          </li>
-          <li class="">
-          <a class="login" id="subdisconnect" href="logout.php">Deconnexion</a>
-          </li>
-        <?php } else { ?>
-          <li class="salut"><a href="" id="btnNav" class="login" data-toggle="modal" data-target="#myModal">Connexion/Inscription</a></li>
-        <?php } ?>
-        </li>
+          <?php if (isLogged()) { ?>
+            <li><a href="dashboard.php" class="<?= $navClass('dashboard.php') ?>">Mon dashboard</a></li>
+            <li>
+              <form action="logout.php" method="post" class="m-0">
+                <?= csrfField() ?>
+                <button type="submit" class="login" id="subdisconnect">Déconnexion</button>
+              </form>
+            </li>
+          <?php } else { ?>
+            <li><button type="button" id="btnNav" class="login" data-bs-toggle="modal" data-bs-target="#myModal">Connexion / Inscription</button></li>
+          <?php } ?>
         </ul>
       </div>
-      <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-          <div class="modal-content">
-            <div class="modal-header">
-              <button type="button" class="close" data-dismiss="modal">
-                <span aria-hidden="true">&times;</span>
-              </button>
+    </nav>
+
+    <?php if (!isLogged()) { ?>
+    <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content auth-modal">
+          <div class="modal-header">
+            <h2 class="modal-title" id="myModalLabel">Espace client</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+          </div>
+
+          <ul class="nav nav-tabs px-3 pt-2" id="tabContent" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="connect" data-bs-toggle="tab" data-bs-target="#connexion" type="button" role="tab" aria-controls="connexion" aria-selected="true">Connexion</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="inscript" data-bs-toggle="tab" data-bs-target="#inscription" type="button" role="tab" aria-controls="inscription" aria-selected="false">Inscription</button>
+            </li>
+            <li class="nav-item d-none" role="presentation">
+              <button class="nav-link" id="motdp" data-bs-toggle="tab" data-bs-target="#mdp" type="button" role="tab" aria-controls="mdp" aria-selected="false">Mot de passe oublié</button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="connexion" role="tabpanel" aria-labelledby="connect">
+              <form action="ajax/connexion.php" id="formulaireco" class="ajax-form" method="post" novalidate>
+                <?= csrfField() ?>
+                <?php if ($config['demo']) { ?>
+                  <p class="demo-hint">Compte de démo : <strong>demo@example.com</strong> / <strong>demo-password</strong></p>
+                <?php } ?>
+                <div class="mb-3">
+                  <label class="visually-hidden" for="login">Pseudo ou e-mail</label>
+                  <input type="text" id="login" name="login" class="form-control" placeholder="Pseudo ou E-mail" autocomplete="username" required>
+                </div>
+                <div class="mb-3">
+                  <label class="visually-hidden" for="password">Mot de passe</label>
+                  <input type="password" name="password" id="password" class="form-control" placeholder="Mot de passe" autocomplete="current-password" required>
+                </div>
+                <p class="error" data-error="login" role="alert"></p>
+                <button type="submit" id="subconnect" class="btn btn-primary">Connexion</button>
+              </form>
+              <div class="modal-footer">
+                <a href="#mdp" id="switch3" class="me-auto">Mot de passe oublié ?</a>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Fermer</button>
+              </div>
             </div>
 
-
-            <ul class="nav nav-tabs" id="tabContent">
-              <li class="active"><a href="#connexion" id="connect" data-toggle="tab">connexion</a></li>
-              <li><a href="#inscription" id="inscript" data-toggle="tab">inscription</a></li>
-              <li><a href="#mdp" id="motdp" class="hide" data-toggle="tab">mot de passe oublié</a></li>
-            </ul>
-
-            <div class="tab-content">
-
-              <div class="tab-pane active" id="connexion">
-                <!--Body-->
-                <form action="ajax/connexion.php" id="formulaireco" class="d-flex flex-column align-items-center my-3" method="POST">
-                  <!-- LOGIN -->
-                  <div class="form-group col-xs-11">
-                    <input type="text" id="login" name="login" class="form-control" value="" placeholder="Pseudo ou E-mail">
-                    <span class="error my-3" id="error_login"></span>
-                  </div>
-                  <!-- PASSWORD -->
-                  <div class="form-group col-xs-11">
-                    <input type="password" name="password" id="password" class="form-control" value="" placeholder="Mot de passe" />
-                    <span class="error my-3" id="error_password"></span>
-                  </div>
-                  <input type="submit" id="subconnect" class="btn btn-primary" name="submitconnexion" value="Connexion" />
-                </form>
-                <!--Footer-->
-                <div class="modal-footer">
-                  <div class="options text-center text-md-left mt-1">
-                    <p class="mdpoubli"><a href="#mdp" id="switch3" class="blue-text"> Mot de passe oublié ?</a></p>
-                  </div>
-                  <button type="button" class="btn btn-outline-info waves-effect ml-auto" data-dismiss="modal">Fermer</button>
+            <div class="tab-pane fade" id="inscription" role="tabpanel" aria-labelledby="inscript">
+              <form method="post" action="ajax/inscription.php" class="ajax-form" id="forminscription" novalidate>
+                <?= csrfField() ?>
+                <div class="mb-3">
+                  <label class="visually-hidden" for="pseudo">Pseudo</label>
+                  <input type="text" name="pseudo" id="pseudo" class="form-control" placeholder="Pseudo" autocomplete="nickname" maxlength="50" required>
+                  <p class="error" data-error="pseudo"></p>
                 </div>
+                <div class="mb-3">
+                  <label class="visually-hidden" for="signup-email">Email</label>
+                  <input type="email" name="email" id="signup-email" class="form-control" placeholder="Email" autocomplete="email" maxlength="160" required>
+                  <p class="error" data-error="email"></p>
+                </div>
+                <div class="mb-3">
+                  <label class="visually-hidden" for="password1">Mot de passe</label>
+                  <input type="password" name="password1" id="password1" class="form-control" placeholder="Mot de passe (8 caractères min.)" autocomplete="new-password" required>
+                  <p class="error" data-error="password"></p>
+                </div>
+                <div class="mb-3">
+                  <label class="visually-hidden" for="password2">Confirmer le mot de passe</label>
+                  <input type="password" name="password2" id="password2" class="form-control" placeholder="Confirmer le mot de passe" autocomplete="new-password" required>
+                  <p class="error" data-error="password2"></p>
+                </div>
+                <p class="error" data-error="global" role="alert"></p>
+                <button type="submit" id="subinscription" class="btn btn-primary">Je m'inscris</button>
+              </form>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Fermer</button>
               </div>
+            </div>
 
-
-              <div class="tab-pane" id="inscription">
-                <form method="POST" action="ajax/inscription.php" class="d-flex flex-column align-items-center my-3" id="forminscription" novalidate>
-                  <!-- PSEUDO -->
-                  <div class="form-group col-xs-11">
-                    <input type="text" name="pseudo" id="pseudo" class="form-control" value="" placeholder="Pseudo" />
-                    <span class="error error_pseudo"></span>
-                  </div>
-                  <!-- EMAIL -->
-                  <div class="form-group col-xs-11">
-                    <input type="email" name="email" id="email" class="form-control" value="" placeholder="Email" />
-                    <span class="error error_email"></span>
-                  </div>
-                  <!-- PASSWORD1 -->
-                  <div class="form-group col-xs-11">
-                    <input type="password" name="password1" id="password1" class="form-control" value="" placeholder="Mot de passe" />
-                    <span class="error error_password"></span>
-                  </div>
-                  <!-- PASSWORD2 -->
-                  <div class="form-group col-xs-11">
-                    <input type="password" name="password2" id="password2" class="form-control" value="" placeholder="Confirmer le mot de passe" />
-                    <span class="error error_password2"></span>
-                  </div>
-                  <input type="submit" id="subinscription" class="btn btn-primary" name="submitinscription" value="Je m'inscris" />
-                </form>
-
-                <!--Footer-->
-                <div class="modal-footer">
-                  <div class="options text-right">
-                  </div>
-                  <button type="button" class="btn btn-outline-info waves-effect ml-auto" data-dismiss="modal">Fermer</button>
+            <div class="tab-pane fade" id="mdp" role="tabpanel" aria-labelledby="motdp">
+              <form method="post" action="ajax/forgot_password.php" class="ajax-form" id="formmdp" novalidate>
+                <?= csrfField() ?>
+                <p class="form-intro">Entrez l'adresse de votre compte : nous vous enverrons un lien (valable <?= (int) $config['reset_token_ttl'] ?> minutes) pour choisir un nouveau mot de passe.</p>
+                <div class="mb-3">
+                  <label class="visually-hidden" for="emailverif">Email</label>
+                  <input type="email" name="emailverif" id="emailverif" class="form-control" placeholder="Email" autocomplete="email" required>
                 </div>
-              </div>
-              <div class="tab-pane" id="mdp">
-                <form method="POST" action="ajax/forgot_password.php" class="d-flex flex-column align-items-center my-3" id="formmdp" novalidate>
-                  <!-- EMAIL -->
-                  <div class="form-group col-xs-11">
-                    <input type="email" name="emailverif" id="emailverif" class="form-control" value="" placeholder="Email" />
-                    <span class="error error_emailverif"></span>
-                  </div>
-
-                  <input type="submit" id="submdp" class="btn btn-primary" name="submdp" value="changez de mot de passe" />
-                </form>
-
-                <!--Footer-->
-                <div class="modal-footer">
-                  <div class="options text-right">
-                    <p class="pt-1"></p>
-                  </div>
-                </div>
-
-              </div>
-              <div class="tab-pane" id="mdp">
-                <form method="POST" action="recovery.php" class="d-flex flex-column align-items-center my-3" id="formrecovery" novalidate>
-                  <!-- password -->
-
-
-                  <input type="submit" id="subrecovery" class="btn btn-primary" name="subrecovery" value="changez de mot de passe" />
-                </form>
-
-                <!--Footer-->
-                <div class="modal-footer">
-                  <div class="options text-right">
-                    <p class="pt-1"></p>
-                  </div>
-                  <button type="button" class="btn btn-outline-info waves-effect ml-auto" data-dismiss="modal">Fermer</button>
-                </div>
-
+                <p class="error" data-error="email" role="alert"></p>
+                <p class="success" data-success></p>
+                <button type="submit" id="submdp" class="btn btn-primary">Recevoir le lien</button>
+              </form>
+              <div class="modal-footer">
+                <a href="#connexion" class="me-auto" data-tab="connect">Retour à la connexion</a>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Fermer</button>
               </div>
             </div>
           </div>
-
-
         </div>
-    </nav>
+      </div>
+    </div>
+    <?php } ?>
   </header>

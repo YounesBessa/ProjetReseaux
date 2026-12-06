@@ -1,222 +1,187 @@
 <?php
 
 /**
- * Donne l'heure exacte, cela évite d'utiliser la foncion SQL si le serveur n'est pas configuré.
- * 
- * @return string
+ * Escapes a value for HTML output. Every dynamic value printed in a page goes through e().
  */
-function now()
+function e($value): string
 {
-    return (new \DateTime())->format('Y-m-d H:i:s');
-}
-
-function nowDate()
-{
-    return (new \DateTime())->format('Y-m-d');
+    return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
 /**
- * Vérifie et fix la faille XSS.
- * 
- * @param string $value
- * @return string
+ * Trims a text field (inputs are stored as typed and escaped on output).
  */
-function cleanXss($value)
+function field(array $source, string $key): string
 {
-    return trim(strip_tags($value));
+    $value = $source[$key] ?? '';
+    return is_string($value) ? trim($value) : '';
 }
 
 /**
- * Vérifie la longueur d'une chaine de caractères.
- * 
- * @param array<string> $errors
- * @param string $data
- * @param string $key
- * @param int $min
- * @param int $max
- * @return array<string>
+ * Checks the length of a required text field.
+ *
+ * @param array<string,string> $errors
+ * @return array<string,string>
  */
-function checkField($errors, $data, $key, $min, $max)
+function checkField(array $errors, string $data, string $key, int $min, int $max, string $emptyMessage = 'Veuillez renseigner ce champ'): array
 {
-    if (!empty($data)) {
-        if (mb_strlen($data) < $min) {
-            $errors[$key] = 'Min ' . $min . ' caractères';
-        } elseif (mb_strlen($data) > $max) {
-            $errors[$key] = 'Max ' . $max . ' caractères';
-        }
-    } else {
-        $errors[$key] = 'Veuillez renseigner ce champ';
+    if ($data === '') {
+        $errors[$key] = $emptyMessage;
+    } elseif (mb_strlen($data) < $min) {
+        $errors[$key] = 'Min ' . $min . ' caractères';
+    } elseif (mb_strlen($data) > $max) {
+        $errors[$key] = 'Max ' . $max . ' caractères';
     }
     return $errors;
 }
 
 /**
- * Vérifie qu'une chaine de caractères est bien une adresse mail.
- * 
- * @param array<string> $errors
- * @param string $data
- * @param string $key
- * @return array<string>
+ * Checks that a string is a valid e-mail address.
+ *
+ * @param array<string,string> $errors
+ * @return array<string,string>
  */
-function checkEmail($errors, $data, $key)
+function checkEmail(array $errors, string $data, string $key): array
 {
-    if (!filter_var($data, FILTER_VALIDATE_EMAIL)) $errors[$key] = 'Cette adresse mail est invalide';
+    if ($data === '') {
+        $errors[$key] = 'Veuillez renseigner un email';
+    } elseif (!filter_var($data, FILTER_VALIDATE_EMAIL) || mb_strlen($data) > 160) {
+        $errors[$key] = 'Veuillez renseigner un email valide';
+    }
     return $errors;
 }
 
-function generateRandomString($length = 10)
+function isLogged(): bool
 {
-    $characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    $charactersLength = strlen($characters);
-    $randomString = '';
-    for ($i = 0; $i < $length; $i++) {
-        $randomString .= $characters[rand(0, $charactersLength - 1)];
-    }
-    return $randomString;
+    return !empty($_SESSION['user']);
 }
 
-function calculateAge($birthDate)
+function isAdmin(): bool
 {
-    $date = new DateTime($birthDate);
-    $now = new DateTime();
-    $interval = $now->diff($date);
-    return $interval->y;
-}
-
-function isLogged()
-{
-    if (!empty($_SESSION['user'])) return true;
-    return false;
-}
-
-function isAdmin()
-{
-    if (!empty($_SESSION['user']) && $_SESSION['user']['role'] == 'admin') return true;
-    return false;
-}
-
-function logout()
-{
-    session_start();
-    $_SESSION['user'] = [];
-    header('Location: ./');
+    return isLogged() && $_SESSION['user']['role'] === 'admin';
 }
 
 /**
- * SQL
+ * Stores the user in the session (new session id to prevent session fixation).
  */
-
-/**
- * Insert des valeurs dans la table d'une base de donnée.
- * 
- * @param PDO $pdo
- * @param string $table
- * @param array<string> $columns
- * @param array<string> $values
- * @return null
- */
-function insert($pdo, $table, $columns, $values)
+function loginUser(array $user): void
 {
-    if (!is_array($columns) || !is_array($values)) return;
-
-    $bindValues = [];
-    for ($i = 0; $i < count($values); $i++) {
-        $bindValues[] = ':value' . $i;
-    }
-
-    $strBindValues = implode(', ', $bindValues);
-    $strColumns = implode(', ', $columns);
-
-    $sql = 'INSERT INTO ' . $table . ' (' . $strColumns . ') VALUES (' . $strBindValues . ')';
-    $query = $pdo->prepare($sql);
-    for ($i = 0; $i < count($values); $i++) {
-        $query->bindValue(':value' . $i, $values[$i]);
-    }
-    $query->execute();
+    session_regenerate_id(true);
+    $_SESSION['user'] = [
+        'id'     => (int) $user['id'],
+        'pseudo' => $user['pseudo'],
+        'role'   => $user['role'],
+    ];
 }
 
 /**
- * Séléctionne une/des valeur(s) dans la table d'une base de donnée.
- * 
- * @param PDO $pdo
- * @param string $table
- * @param string $selectedColumn
- * @param string $whereColumn
- * @param string $whereValue
- * @return array<mixed>
+ * Sends a JSON response and stops the script.
  */
-function select($pdo, $table, $selectedColumn = '*', $whereColumn = null, $whereValue = null)
+function showJson(array $data, int $status = 200): never
 {
-    $sql = 'SELECT ' . $selectedColumn . ' FROM ' . $table;
-    if ($whereColumn && $whereValue) $sql .= ' WHERE ' . $whereColumn . ' = :whereValue';
-    $query = $pdo->prepare($sql);
-    if ($whereColumn && $whereValue) $query->bindValue(':whereValue', $whereValue);
-    $query->execute();
-    $result = $query->fetch();
-    return $result;
+    http_response_code($status);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
 }
 
-function selectAll($pdo, $table, $selectedColumn = '*', $whereColumn = null, $whereValue = null, $orderColumn = null, $order = null)
-{
-    $sql = 'SELECT ' . $selectedColumn . ' FROM ' . $table;
-    if ($whereColumn && $whereValue) $sql .= ' WHERE ' . $whereColumn . ' = :whereValue';
-    if ($orderColumn && $order) $sql .= ' ORDER BY ' . $orderColumn . ' ' . $order;
-    $query = $pdo->prepare($sql);
-    if ($whereColumn && $whereValue) $query->bindValue(':whereValue', $whereValue);
-    $query->execute();
-    $result = $query->fetchAll();
-    return $result;
-}
+/* ---------- CSRF ---------- */
 
-function update($pdo, $table, $values, $whereColumn, $whereValue)
+function csrfToken(): string
 {
-    if (!is_array($values)) return;
-
-    $strValues = implode(', ', $values);
-    $sql = 'UPDATE ' . $table . ' SET ' . $strValues . ' WHERE ' . $whereColumn . ' = :whereValue';
-    $query = $pdo->prepare($sql);
-    $query->bindValue(':whereValue', $whereValue);
-    $query->execute();
-}
-
-function delete($pdo, $table,  $whereColumn, $whereValue)
-{
-    $sql = 'DELETE FROM ' . $table . ' WHERE ' . $whereColumn . ' = ' . ':whereValue';
-    $query = $pdo->prepare($sql);
-    $query->bindValue(':whereValue', $whereValue);
-    $query->execute();
-}
-
-function debug($tableau)
-{
-  echo '<pre>';
-  print_r($tableau);
-  echo '</pre>';
-}
-
-function showJson($data)
-{
-  header("Content-type: application/json");
-  $json = json_encode($data, JSON_PRETTY_PRINT);
-  if ($json) {
-    die($json);
-  } else {
-    die('error in json encoding');
-  }
-}
-// VALIDATION
-function validText($errors,$value,$key,$min,$max,$empty = true)
-{
-  if(!empty($value)) {
-    if(strlen($value) < $min) {
-      $errors[$key] = 'Min de '.$min.' caractères.';
-    } elseif(strlen($value) > $max) {
-      $errors[$key] = 'Max de '.$max.' caractères.';
+    if (empty($_SESSION['csrf'])) {
+        $_SESSION['csrf'] = bin2hex(random_bytes(32));
     }
-  } else {
-    if($empty) {
-      $errors[$key] = ' Veuillez joindre un message.';
+    return $_SESSION['csrf'];
+}
+
+function csrfField(): string
+{
+    return '<input type="hidden" name="csrf" value="' . e(csrfToken()) . '">';
+}
+
+/**
+ * True when the request carries the session's CSRF token (form field or X-CSRF-Token header).
+ */
+function csrfValid(): bool
+{
+    $sent = $_POST['csrf'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
+    return is_string($sent) && !empty($_SESSION['csrf']) && hash_equals($_SESSION['csrf'], $sent);
+}
+
+/**
+ * For JSON endpoints: only POST requests with a valid CSRF token go through.
+ */
+function requirePostWithCsrf(): void
+{
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+        showJson(['success' => false, 'errors' => ['global' => 'Méthode non autorisée']], 405);
     }
-  }
-  return $errors;
+    if (!csrfValid()) {
+        showJson(['success' => false, 'errors' => ['global' => 'Session expirée, rechargez la page.']], 403);
+    }
+}
+
+/* ---------- Rate limiting ---------- */
+
+/**
+ * Key used to count attempts: client IP (+ an optional extra value, e.g. the login).
+ */
+function rateKey(string $extra = ''): string
+{
+    return hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? 'cli') . '|' . mb_strtolower($extra));
+}
+
+/**
+ * True when the action was attempted $max times or more in the last $minutes minutes.
+ */
+function tooManyAttempts(PDO $pdo, string $action, string $key, int $max, int $minutes): bool
+{
+    $pdo->prepare('DELETE FROM ort_rate_limit WHERE created_at < NOW() - INTERVAL 1 DAY')->execute();
+    $query = $pdo->prepare('SELECT COUNT(*) FROM ort_rate_limit WHERE action = :action AND key_hash = :key AND created_at > NOW() - INTERVAL :minutes MINUTE');
+    $query->execute([':action' => $action, ':key' => $key, ':minutes' => $minutes]);
+    return (int) $query->fetchColumn() >= $max;
+}
+
+function recordAttempt(PDO $pdo, string $action, string $key): void
+{
+    $pdo->prepare('INSERT INTO ort_rate_limit (action, key_hash, created_at) VALUES (:action, :key, NOW())')
+        ->execute([':action' => $action, ':key' => $key]);
+}
+
+function clearAttempts(PDO $pdo, string $action, string $key): void
+{
+    $pdo->prepare('DELETE FROM ort_rate_limit WHERE action = :action AND key_hash = :key')
+        ->execute([':action' => $action, ':key' => $key]);
+}
+
+/* ---------- Password reset ---------- */
+
+/**
+ * Creates a single-use reset token for a user: the random token goes into the e-mail,
+ * only its SHA-256 hash and an expiry date are stored.
+ */
+function createResetToken(PDO $pdo, int $userId, int $ttlMinutes): string
+{
+    $token = bin2hex(random_bytes(32));
+    $pdo->prepare('UPDATE ort_users SET reset_token_hash = :hash, reset_expires_at = NOW() + INTERVAL :ttl MINUTE WHERE id = :id')
+        ->execute([':hash' => hash('sha256', $token), ':ttl' => $ttlMinutes, ':id' => $userId]);
+    return $token;
+}
+
+/**
+ * Returns the user owning a valid (known, unexpired) reset token, or null.
+ */
+function findUserByResetToken(PDO $pdo, string $email, string $token): ?array
+{
+    if ($email === '' || !preg_match('/^[a-f0-9]{64}$/', $token)) {
+        return null;
+    }
+    $query = $pdo->prepare('SELECT * FROM ort_users WHERE email = :email AND reset_token_hash IS NOT NULL AND reset_expires_at > NOW()');
+    $query->execute([':email' => $email]);
+    $user = $query->fetch();
+    if (!$user || !hash_equals($user['reset_token_hash'], hash('sha256', $token))) {
+        return null;
+    }
+    return $user;
 }

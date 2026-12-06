@@ -1,0 +1,5 @@
+Options -Indexes
+
+# Internal folders are never served directly (PHP includes, SQL, CLI scripts, sample data, dependencies).
+RedirectMatch 404 ^/(inc|sql|bin|data|vendor|docs)(/|$)
+RedirectMatch 404 /(composer\.(json|lock)|Dockerfile|compose\..*\.yaml|\.env.*|README\.md|MCD\.drawio)$
