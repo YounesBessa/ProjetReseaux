@@ -1,0 +1,50 @@
+# Demo stack: PHP 8.4/Apache app + MariaDB, seeded with the demo account.
+#   cp .env.example .env    (optional, to change ports/passwords)
+#   docker compose -f compose.demo.yaml up -d --build
+#   -> http://localhost:8080  (demo@example.com / demo-password)
+# Reset the demo data (e.g. nightly cron):
+#   docker compose -f compose.demo.yaml exec app php bin/reset-demo.php
+services:
+  db:
+    image: mariadb:11.8
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-onruntime}
+      MARIADB_USER: ${DB_USER:-onruntime}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-onruntime-demo}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./sql/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-onruntime}
+      DB_USER: ${DB_USER:-onruntime}
+      DB_PASSWORD: ${DB_PASSWORD:-onruntime-demo}
+      APP_DEMO: ${APP_DEMO:-1}
+      FRAMES_SOURCE_URL: ${FRAMES_SOURCE_URL:-ajax/frames.php}
+      RESET_TOKEN_TTL: ${RESET_TOKEN_TTL:-60}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_SECURE: ${SMTP_SECURE:-ssl}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-no-reply@example.com}
+    ports:
+      - "${APP_PORT:-8080}:80"
+
+volumes:
+  db-data:

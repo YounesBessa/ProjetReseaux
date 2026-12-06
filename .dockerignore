@@ -1,0 +1,11 @@
+.git
+.github
+.env
+.env.*
+inc/config.php
+vendor
+docs
+node_modules
+*.log
+compose*.yaml
+Dockerfile
