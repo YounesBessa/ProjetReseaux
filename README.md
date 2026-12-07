@@ -42,7 +42,8 @@ fit, run `php bin/reset-demo.php`, then `php -S localhost:8000`.
 ## How it works
 
 ```
-browser ── GET FRAMES_SOURCE_URL ──▶ ajax/frames.php ──▶ data/frames.json   (sample capture)
+browser ── GET ──▶ ajax/frames.php ──▶ data/frames.json  (sample capture)
+                         └──▶ or FRAMES_SOURCE_URL, fetched by the server (cached 5 min)
    │
    └── POST frames (JSON + CSRF) ──▶ ajax/logs.php ──▶ ort_trams (unique frame_hash)
                                           └──▶ stored frames ──▶ KPIs, Chart.js charts, logs table
@@ -90,7 +91,7 @@ Environment variables (see `.env.example`), or the same keys in `inc/config.php`
 | --- | --- | --- |
 | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | `localhost`, `3306`, `onruntime`, `root`, *(empty)* | MySQL / MariaDB connection |
 | `APP_DEMO` | `0` (`1` in compose) | Demo mode: no e-mail sent |
-| `FRAMES_SOURCE_URL` | `ajax/frames.php` | Where the dashboard fetches the frames JSON |
+| `FRAMES_SOURCE_URL` | empty | Optional http(s) URL of a frames JSON source, downloaded by the server (empty = bundled sample) |
 | `RESET_TOKEN_TTL` | `60` | Password-reset link lifetime (minutes) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_FROM` | *(empty)*, `465`, `ssl` | Recovery e-mails |
 | `APP_PORT` | `8080` | Host port (compose only) |
@@ -98,7 +99,7 @@ Environment variables (see `.env.example`), or the same keys in `inc/config.php`
 
 ## Notes
 
-- The teacher's frames API (`floriandoyen.fr/resources/frames.php`) is offline; the bundled capture is generated (`bin/generate-frames.php`) in the same JSON format. Any other source returning that format can be set with `FRAMES_SOURCE_URL` (it must allow CORS if it is on another domain).
+- The teacher's frames API (`floriandoyen.fr/resources/frames.php`) is offline; the bundled capture is generated (`bin/generate-frames.php`) in the same JSON format. Any other source returning that format can be set with `FRAMES_SOURCE_URL`; the server fetches it, so it needs no CORS.
 - "TTL lost" is an estimate: hops are computed from the usual initial TTLs (64, 128, 255).
 
 ## Team & credits

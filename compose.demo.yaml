@@ -35,7 +35,7 @@ services:
       DB_USER: ${DB_USER:-onruntime}
       DB_PASSWORD: ${DB_PASSWORD:-onruntime-demo}
       APP_DEMO: ${APP_DEMO:-1}
-      FRAMES_SOURCE_URL: ${FRAMES_SOURCE_URL:-ajax/frames.php}
+      FRAMES_SOURCE_URL: ${FRAMES_SOURCE_URL:-}
       RESET_TOKEN_TTL: ${RESET_TOKEN_TTL:-60}
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-465}

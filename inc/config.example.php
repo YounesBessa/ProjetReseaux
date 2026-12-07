@@ -23,9 +23,10 @@ return [
     // Demo mode: no e-mail is sent (the "forgot password" form says so).
     'demo' => (bool) (int) $env('APP_DEMO', 0),
 
-    // Where the dashboard fetches the captured frames (same JSON format as the original course API).
-    // Default: the bundled sample capture (data/frames.json) served by ajax/frames.php.
-    'frames_source_url' => $env('FRAMES_SOURCE_URL', 'ajax/frames.php'),
+    // Optional remote source for the captured frames (same JSON format as the original course API),
+    // downloaded by the server in ajax/frames.php. Must be an absolute http(s) URL.
+    // Empty (default): the bundled sample capture data/frames.json.
+    'frames_source_url' => $env('FRAMES_SOURCE_URL', ''),
 
     // Password-reset links expire after this many minutes.
     'reset_token_ttl' => (int) $env('RESET_TOKEN_TTL', 60),

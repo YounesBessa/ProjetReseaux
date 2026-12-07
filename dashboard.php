@@ -19,7 +19,7 @@ $title = 'Dashboard - OnRunTime';
 $pageScripts = '<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js" integrity="sha384-15+MaZPOQzB6LgzespevqKOM2SRE6r5627BhWsFOtm0OQQS0adbw35Gsmt3mxPVE" crossorigin="anonymous"></script>';
 include __DIR__ . '/inc/header.php'; ?>
 
-<main class="dashboard" id="dashboard" data-source="<?= e($config['frames_source_url']) ?>">
+<main class="dashboard" id="dashboard" data-source="ajax/frames.php">
   <div class="dash-head">
     <div>
       <h1 class="page-title">Tableau de bord</h1>
