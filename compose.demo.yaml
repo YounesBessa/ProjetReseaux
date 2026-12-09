@@ -6,7 +6,7 @@
 #   docker compose -f compose.demo.yaml exec app php bin/reset-demo.php
 services:
   db:
-    image: mariadb:11.8
+    image: mariadb:12.3
     restart: unless-stopped
     environment:
       MARIADB_DATABASE: ${DB_NAME:-onruntime}
