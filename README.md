@@ -2,7 +2,7 @@
 
 A small website for a fictional network-analysis company, with user accounts and a dashboard that imports captured network frames (TCP, UDP, TLS, ICMP) and turns them into charts and searchable logs.
 
-<!-- DEMO: https://... -->
+**Live demo:** https://onruntime.demo.younesbessa.com (demo account in “Run it locally”, data resets nightly)
 
 ![Dashboard with the sample capture](docs/screenshots/main.png)
 
