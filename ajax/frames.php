@@ -8,6 +8,7 @@
 // validates it, and caches it for a few minutes. The URL comes only from the server configuration,
 // never from the request, and redirects are not followed.
 require __DIR__ . '/../inc/init.php';
+require __DIR__ . '/../inc/frames.php';
 
 if (!isLogged()) {
     showJson(['error' => 'Connexion requise.'], 401);
@@ -24,25 +25,6 @@ function sendFrames(string $json): never
     header('X-Content-Type-Options: nosniff');
     echo $json;
     exit;
-}
-
-/** Returns the JSON if it is a list of frame objects, otherwise null. */
-function validFrames(string $json): ?string
-{
-    try {
-        $data = json_decode($json, true, 64, JSON_THROW_ON_ERROR);
-    } catch (JsonException) {
-        return null;
-    }
-    if (!is_array($data) || !array_is_list($data)) {
-        return null;
-    }
-    foreach ($data as $row) {
-        if (!is_array($row) || !isset($row['ip']['from'], $row['ip']['dest'])) {
-            return null;
-        }
-    }
-    return $json;
 }
 
 function fetchRemote(string $url): ?string
@@ -88,8 +70,7 @@ if ($source === '') {
     sendFrames($json);
 }
 
-$scheme = strtolower((string) parse_url($source, PHP_URL_SCHEME));
-if (!in_array($scheme, ['http', 'https'], true) || !parse_url($source, PHP_URL_HOST)) {
+if (!framesSourceIsValid($source)) {
     error_log('[OnRunTime] FRAMES_SOURCE_URL must be an absolute http(s) URL.');
     showJson(['error' => 'Source des trames mal configurée.'], 500);
 }
