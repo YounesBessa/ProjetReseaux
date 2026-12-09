@@ -39,6 +39,10 @@ Without Docker (XAMPP/MAMP, PHP 8.1+ with `pdo_mysql`): `composer install`, crea
 database, copy `inc/config.example.php` to `inc/config.php` if the defaults (root, no password) don't
 fit, run `php bin/reset-demo.php`, then `php -S localhost:8000`.
 
+Tests (password hashing, CSRF, login rate limit, reset tokens, frames endpoint) need an empty database
+whose name ends with `_test`; they start PHP's built-in server themselves:
+`DB_HOST=127.0.0.1 DB_USER=root DB_PASSWORD=… DB_NAME=onruntime_test php tests/run.php`.
+
 ## How it works
 
 ```
